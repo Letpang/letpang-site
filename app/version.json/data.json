@@ -20,8 +20,8 @@
     },
     "wakppop": {
       "ios": {
-        "latestVersion": "2.6.6",
-        "minimumVersion": "2.6.5",
+        "latestVersion": "2.6.7",
+        "minimumVersion": "2.6.7",
         "storeUrl": "https://apps.apple.com/app/id6755481318"
       },
       "android": {
