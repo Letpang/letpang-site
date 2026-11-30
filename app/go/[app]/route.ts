@@ -5,6 +5,7 @@ import { SITE } from "@/lib/site";
 const apps: Record<string, { appStoreUrl: string; playStoreUrl: string }> = {
   hangulpop: SITE.games.hangulPop,
   hanjapop: SITE.games.hanja,
+  japanesepop: SITE.games.japanesePop,
   wakppop: SITE.games.wakppop,
   colorsense: SITE.games.colorSense,
   gachapop: SITE.games.gachaPop,

@@ -207,9 +207,16 @@ h1,h2,h3,h4,p { margin-top: 0; }
 .theme-peach { --art-bg: #f5e8d9; --art-ink: #8c664b; --art-light: #e7c9a6; }
 .theme-lavender { --art-bg: #e7e6f7; --art-ink: #696498; --art-light: #c8c3e8; }
 .theme-lime { --art-bg: #edf3dc; --art-ink: #5e6b2f; --art-light: #d3e0ae; }
-.portfolio-empty { min-height: 300px; border-style: dashed; background: transparent; display: grid; place-items: center; }
-.portfolio-empty span { font-family: Georgia,serif; font-size: 120px; line-height: 1; color: #e4dde8; user-select: none; }
-.portfolio-empty:hover { transform: none; box-shadow: none; }
+.theme-rose { --art-bg: #f6e3e1; --art-ink: #8e3f45; --art-light: #e9c2bf; }
+.portfolio-empty { position: relative; min-height: 300px; border: 2px dashed #ddd3e2; background: repeating-linear-gradient(-45deg, #fbf8f4 0 14px, #f7f2ee 14px 28px); display: grid; place-items: center; text-align: center; overflow: hidden; padding: 40px 28px; }
+.portfolio-empty:hover { transform: none; box-shadow: none; border-color: #c9b9d6; }
+.portfolio-empty .mystery-mark { position: absolute; top: 50%; left: 50%; translate: -50% -58%; font-family: Georgia,serif; font-style: italic; font-size: 300px; line-height: 1; color: #e3d8e9; user-select: none; transition: rotate .5s, color .3s; z-index: 0; }
+.portfolio-empty:hover .mystery-mark { rotate: -10deg; color: #d9cbe2; }
+.mystery-copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+.mystery-copy .eyebrow { font-size: 9px; margin-bottom: 12px; color: #8b7b98; }
+.mystery-copy h3 { font-size: 26px; font-weight: 800; letter-spacing: -.05em; line-height: 1.4; color: #4f4560; margin: 0 0 12px; }
+.mystery-copy p:not(.eyebrow) { font-size: 12px; line-height: 1.8; color: var(--text-secondary); margin: 0 0 22px; }
+.mystery-copy .coming-label { background: #fffdf9; color: #6e6082; font-weight: 700; letter-spacing: .06em; }
 .store-coming { display: flex; align-items: center; justify-content: center; flex: 1; min-height: 40px; border: 1px dashed #ddd6e1; border-radius: 10px; font-size: 11px; font-weight: 700; color: #91839c; }
 .game-art { position: relative; height: 310px; padding: 28px; background: var(--art-bg); overflow: hidden; isolation: isolate; }
 .game-category { font-size: 9px; font-weight: 800; letter-spacing: .08em; color: var(--art-ink); position: relative; z-index: 2; }
