@@ -1,6 +1,7 @@
 // app/sitemap.ts
 import type { MetadataRoute } from "next";
 import { wakppopPath, wakppopPaths } from "@/lib/wakppop";
+import { gamePagePath, gamePages } from "@/lib/gamePages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.letpang.com";
@@ -55,7 +56,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     },
   ];
-  return pages.flatMap(page => {
+  const koreanOnly: MetadataRoute.Sitemap = gamePages.map(({ slug }) => ({
+    url: `${baseUrl}${gamePagePath(slug)}`,
+    lastModified: new Date("2026-12-01T00:00:00+09:00"),
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+  return [...pages.flatMap(page => {
     const path = page.url.slice(baseUrl.length);
     if (path === wakppopPath) {
       const languages = Object.fromEntries(Object.entries(wakppopPaths).map(([language, route]) => [language, `${baseUrl}${route}`]));
@@ -69,5 +76,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
     const alternates = { languages: { ko: page.url, en: englishUrl } };
     return [{ ...page, alternates }, { ...page, url: englishUrl, alternates }];
-  });
+  }), ...koreanOnly];
 }

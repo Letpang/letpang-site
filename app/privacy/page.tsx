@@ -111,12 +111,12 @@ export default function PrivacyPage() {
 
 
       <div className="content-card" id="moviepop">
-        <h2>6. MoviePop (영화팝) · Game Records, Ads and Purchases</h2>
+        <h2>6. 영퀴방: 이모지 영화퀴즈 (Emoji Movie Quiz, formerly MoviePop / 구 영화팝) · Game Records, Ads and Purchases</h2>
         <p><span className="lang-tag">KR</span>
-          영화팝은 별도 이메일 가입 없이 Supabase 익명 계정을 자동 생성합니다. 서비스 제공과 순위 계산을 위해 익명 사용자 ID, 닉네임, 선택한 캐릭터, 플레이 날짜·영화 ID·사용한 힌트 수·오답 수·정답 여부, 점수·누적 점수·승리 및 플레이 횟수·연속 플레이 기록과 생성·갱신 시각을 저장합니다. 순위표에는 닉네임, 점수, 순위 및 오늘의 힌트 사용 수가 다른 이용자에게 표시됩니다. 닉네임에 실명이나 연락처를 넣지 마세요.
+          영퀴방(구 영화팝)은 별도 이메일 가입 없이 Supabase 익명 계정을 자동 생성합니다. 서비스 제공과 순위 계산을 위해 익명 사용자 ID, 닉네임, 선택한 캐릭터, 플레이 날짜·영화 ID·사용한 힌트 수·오답 수·정답 여부, 점수·누적 점수·승리 및 플레이 횟수·연속 플레이 기록과 생성·갱신 시각을 저장합니다. 순위표에는 닉네임, 점수, 순위 및 오늘의 힌트 사용 수가 다른 이용자에게 표시됩니다. 닉네임에 실명이나 연락처를 넣지 마세요.
         </p>
         <p><span className="lang-tag">EN</span>
-          MoviePop automatically creates a Supabase anonymous account without email registration. To operate the game and calculate rankings, we store an anonymous user ID, nickname, selected character, play date, movie ID, hint and wrong-answer counts, whether the puzzle was solved, scores, total scores, wins, play counts, streaks and creation/update timestamps. Leaderboards display your nickname, score, rank and daily hint count to other players. Please avoid personal details in nicknames.
+          Emoji Movie Quiz (formerly MoviePop) automatically creates a Supabase anonymous account without email registration. To operate the game and calculate rankings, we store an anonymous user ID, nickname, selected character, play date, movie ID, hint and wrong-answer counts, whether the puzzle was solved, scores, total scores, wins, play counts, streaks and creation/update timestamps. Leaderboards display your nickname, score, rank and daily hint count to other players. Please avoid personal details in nicknames.
         </p>
         <p><span className="lang-tag">KR</span>
           기기에는 로그인 세션, 게임 진행·플레이 통계, 닉네임·캐릭터·테마·언어 설정 및 광고 제거 상태를 저장합니다. Supabase는 익명 인증과 게임 기록 보관에 사용하며, 통신 과정에서 IP 주소 등 기술 로그가 처리될 수 있습니다. 계속 풀기 진행 및 화면 설정 등 기기에만 저장되는 정보는 자동으로 다른 기기에 동기화되지 않습니다.

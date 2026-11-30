@@ -1,0 +1,19 @@
+.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.heroArt{position:relative;margin:0;min-width:0;border-radius:38px;background:var(--game-bg);padding:28px 30px 22px;overflow:hidden;text-align:center;border:1px solid #00000010}
+.heroWord{position:absolute;right:18px;top:40px;font-family:Georgia,serif;font-style:italic;font-size:150px;line-height:1;color:var(--game-soft);opacity:.8;transform:rotate(8deg);user-select:none}
+.phone{position:relative;display:block;margin:8px auto 20px;width:250px;max-width:70%;height:auto;border:6px solid #fffcf9;border-radius:27px;box-shadow:0 20px 40px #2a1d4024;transform:rotate(-4deg)}
+.wideShot{position:relative;display:block;margin:20px auto 22px;width:100%;height:auto;border:6px solid #fffcf9;border-radius:24px;box-shadow:0 20px 40px #2a1d4024}
+.heroArt figcaption{position:relative;font-size:9px;letter-spacing:.05em;color:var(--game-ink);opacity:.85;line-height:1.8}
+.banner{margin:0;border-radius:28px;overflow:hidden;border:1px solid #00000010}
+.banner img{display:block;width:100%;height:auto}
+.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.features article{padding:30px;background:#fffcf8;border:1px solid #e6dfeb;border-radius:24px}
+.features article:nth-child(1){background:var(--game-bg);border-color:transparent}
+.features article:nth-child(1) h3,.features article:nth-child(1) p{color:var(--game-ink)}
+.featureNumber{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#fffaf5;font-size:11px;color:#766684;margin-bottom:28px;font-weight:700}
+.features h3{font-size:20px;letter-spacing:-.035em;margin-bottom:12px;line-height:1.5}
+.features p{font-size:13px;color:var(--text-secondary);line-height:1.9;margin:0}
+.download{background:var(--game-bg)}
+.download h2,.download .eyebrow,.download>p{color:var(--game-ink)}
+@media(max-width:760px){.heroArt{max-width:480px;justify-self:center;width:100%}.features{grid-template-columns:1fr;gap:14px}.features article{padding:24px}.features h3{font-size:18px}.heroWord{font-size:120px}}
+@media(max-width:480px){.heroArt{padding:22px}.phone{width:210px;border-width:5px}.featureNumber{margin-bottom:20px}.features p{font-size:12.5px}}

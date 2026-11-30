@@ -597,3 +597,8 @@ h1,h2,h3,h4,p { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .dasi-dog, .dasi-cat { animation: none; }
 }
+
+.footer-games { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 4px 0 20px; margin-top: 28px; font-size: 12px; }
+.footer-games span { font-size: 9px; font-weight: 800; letter-spacing: .12em; color: var(--text-muted); margin-right: 4px; }
+.footer-games a { color: var(--text-secondary); }
+.footer-games a:hover { color: var(--primary); }

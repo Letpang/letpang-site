@@ -5,6 +5,13 @@ import GameCard from "@/components/GameCard";
 import YounggwibangBanner from "@/components/YounggwibangBanner";
 import { ArrowIcon, ClayIcon } from "@/components/StudioIcon";
 import { SITE } from "@/lib/site";
+import { appLd, gamePages, organizationLd } from "@/lib/gamePages";
+
+const homeLd = { "@context": "https://schema.org", "@graph": [
+  organizationLd,
+  { "@type": "WebSite", "@id": "https://www.letpang.com/#website", name: SITE.name, alternateName: "렛팡 스튜디오", url: "https://www.letpang.com", inLanguage: "ko", publisher: { "@id": "https://www.letpang.com/#organization" } },
+  { "@type": "ItemList", name: "렛팡 스튜디오 게임·앱", itemListElement: gamePages.map((page, i) => ({ "@type": "ListItem", position: i + 1, item: appLd(page) })) },
+] };
 
 const games = [SITE.games.hangulPop, SITE.games.japanesePop, SITE.games.hangulPopTravel, SITE.games.hanja, SITE.games.wakppop, SITE.games.gachaPop, SITE.games.colorSense, SITE.games.younggwibang];
 function Spark({ className = "" }: { className?: string }) {
@@ -13,6 +20,7 @@ function Spark({ className = "" }: { className?: string }) {
 export default function HomePage() {
   return (
     <div className="studio-home">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeLd).replace(/</g, "\\u003c") }} />
       <section className="studio-hero" aria-labelledby="hero-heading">
         <div className="hero-copy">
           <p className="eyebrow"><span className="status-dot" /> SMALL STUDIO. HAPPY LITTLE MOMENTS.</p>

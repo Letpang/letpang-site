@@ -18,6 +18,7 @@ export default function DasiUriFeature({ locale = "ko" }: { locale?: "ko" | "en"
         <div className="dasi-actions">
           <a className="button button-dark" href={playUrl}>{english ? "Get it on Google Play" : "Google Play에서 받기"}</a>
           <a className="button dasi-web-button" href="/dasi-uri/index.html">{english ? "Play on the web" : "웹에서 바로 하기"}</a>
+          {!english && <a className="text-link" href="/games/dasi-uri">자세히 보기 ↗</a>}
         </div>
       </div>
       <div className="dasi-scene" aria-hidden="true">

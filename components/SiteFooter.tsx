@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { SITE } from "@/lib/site";
 
+const gameLinks: [string, string][] = [["한글팝", "/games/hangulpop"], ["일어팝", "/games/japanese-pop"], ["한글팝 트래블", "/games/hangulpop-travel"], ["한자팝", "/games/hanja-explorer"], ["영퀴방", "/games/younggwibang"], ["왁뿌팝", "/games/wakppop"], ["가챠팝", "/games/gachapop"], ["Color Sense", "/games/color-sense"], ["무지개다리", "/games/dasi-uri"]];
+
 export default function SiteFooter() {
   const pathname = usePathname();
   const en = pathname === "/en" || pathname.startsWith("/en/");
@@ -44,6 +46,11 @@ export default function SiteFooter() {
         </div>
       </div>
       
+      {!en && !ja && <nav className="footer-games" aria-label="렛팡 게임">
+        <span>GAMES</span>
+        {gameLinks.map(([name, href]) => <Link key={href} href={href}>{name}</Link>)}
+      </nav>}
+
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</span>
       </div>

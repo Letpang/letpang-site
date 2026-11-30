@@ -37,6 +37,7 @@ export const SITE = {
       playStoreUrl: "https://play.google.com/store/apps/details?id=com.dh.chroma",
       appStoreUrl: "https://apps.apple.com/kr/app/id6756197799",
       iconUrl: "/icons/color-sense-cat.jpg",
+      path: "/games/color-sense",
     },
     gachaPop: {
       id: "gachapop",
@@ -47,6 +48,7 @@ export const SITE = {
       playStoreUrl: "https://play.google.com/store/apps/details?id=com.gachapop.app",
       appStoreUrl: "https://apps.apple.com/kr/app/id6829125344",
       iconUrl: "/icons/gachapop.jpg",
+      path: "/games/gachapop",
     },
     hangulPopTravel: {
       id: "hangulpop-travel",
@@ -57,6 +59,7 @@ export const SITE = {
       appStoreUrl: "https://apps.apple.com/kr/app/id6829393248",
       playStoreUrl: "https://play.google.com/store/apps/details?id=com.letpang.hangulpoptravel",
       iconUrl: "/icons/hangul-pop-travel-v2.png",
+      path: "/games/hangulpop-travel",
     },
     hangulPop: {
       id: "hangulpop",
@@ -67,6 +70,7 @@ export const SITE = {
       playStoreUrl: "https://play.google.com/store/apps/details?id=com.dh.hangulstreet",
       appStoreUrl: "https://apps.apple.com/kr/app/id6793157518",
       iconUrl: "/icons/hangul-pop.png",
+      path: "/games/hangulpop",
     },
     japanesePop: {
       id: "japanese-pop",
@@ -77,6 +81,7 @@ export const SITE = {
       appStoreUrl: "https://apps.apple.com/kr/app/id6837635887",
       playStoreUrl: "https://play.google.com/store/apps/details?id=com.japanesepop.myjapantrip",
       iconUrl: "/icons/japanese-pop.png",
+      path: "/games/japanese-pop",
       isNew: true,
     },
     younggwibang: {
@@ -88,6 +93,7 @@ export const SITE = {
       appStoreUrl: "",
       playStoreUrl: "https://play.google.com/store/apps/details?id=com.soujinne.hangulwordjoy",
       iconUrl: "/icons/younggwibang.png",
+      path: "/games/younggwibang",
       isNew: true,
     },
   }
