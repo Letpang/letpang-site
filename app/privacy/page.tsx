@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export default function PrivacyPage() {
-  const effectiveDate = "2026-10-23";
+  const effectiveDate = "2026-11-30";
 
   return (
     <div className="page-container">
@@ -109,8 +109,63 @@ export default function PrivacyPage() {
         </p>
       </div>
 
+
+      <div className="content-card" id="moviepop">
+        <h2>6. MoviePop (영화팝) · Game Records, Ads and Purchases</h2>
+        <p><span className="lang-tag">KR</span>
+          영화팝은 별도 이메일 가입 없이 Supabase 익명 계정을 자동 생성합니다. 서비스 제공과 순위 계산을 위해 익명 사용자 ID, 닉네임, 선택한 캐릭터, 플레이 날짜·영화 ID·사용한 힌트 수·오답 수·정답 여부, 점수·누적 점수·승리 및 플레이 횟수·연속 플레이 기록과 생성·갱신 시각을 저장합니다. 순위표에는 닉네임, 점수, 순위 및 오늘의 힌트 사용 수가 다른 이용자에게 표시됩니다. 닉네임에 실명이나 연락처를 넣지 마세요.
+        </p>
+        <p><span className="lang-tag">EN</span>
+          MoviePop automatically creates a Supabase anonymous account without email registration. To operate the game and calculate rankings, we store an anonymous user ID, nickname, selected character, play date, movie ID, hint and wrong-answer counts, whether the puzzle was solved, scores, total scores, wins, play counts, streaks and creation/update timestamps. Leaderboards display your nickname, score, rank and daily hint count to other players. Please avoid personal details in nicknames.
+        </p>
+        <p><span className="lang-tag">KR</span>
+          기기에는 로그인 세션, 게임 진행·플레이 통계, 닉네임·캐릭터·테마·언어 설정 및 광고 제거 상태를 저장합니다. Supabase는 익명 인증과 게임 기록 보관에 사용하며, 통신 과정에서 IP 주소 등 기술 로그가 처리될 수 있습니다. 계속 풀기 진행 및 화면 설정 등 기기에만 저장되는 정보는 자동으로 다른 기기에 동기화되지 않습니다.
+        </p>
+        <p><span className="lang-tag">EN</span>
+          Your device stores the login session, game progress and statistics, nickname, character, theme, language preferences and ad-removal status. Supabase provides anonymous authentication and game-record storage; technical logs such as IP addresses may be processed during network requests. Device-only progress and preferences do not automatically sync across devices.
+        </p>
+        <p><span className="lang-tag">KR</span>
+          Google AdMob으로 배너·전면 광고를 제공합니다. 광고 제공·성과 측정·부정 이용 방지를 위해 광고 및 기기 식별자, 광고 노출·클릭 등 상호작용, IP 기반 대략적인 위치, 기기·앱 정보 및 진단 정보가 처리될 수 있습니다. 광고 식별자 이용은 기기의 권한·개인정보 설정에 따르며, 필요한 경우 Google 동의 화면이 표시됩니다. iOS 설정의 개인정보 보호 및 보안 → 추적에서 앱의 추적 권한을 관리할 수 있습니다.
+        </p>
+        <p><span className="lang-tag">EN</span>
+          Google AdMob serves banner and interstitial ads. Advertising and device identifiers, ad impressions and interactions, approximate location derived from IP addresses, device/app information and diagnostics may be processed for advertising, measurement and fraud prevention. Identifier access depends on device permissions and privacy settings; a Google consent form is shown when required. On iOS, tracking permissions can be managed under Settings → Privacy &amp; Security → Tracking.
+        </p>
+        <p><span className="lang-tag">KR</span>
+          광고 제거는 일회성 앱 내 구입입니다. Apple App Store 또는 Google Play와 RevenueCat을 통해 구매·복원 및 이용 권한을 확인하며, RevenueCat 익명 앱 사용자 ID, 구매 상품·거래 내역·구매 시각·이용 권한과 기기·앱 관련 정보가 처리될 수 있습니다. 회사는 카드 번호 등 결제 수단의 전체 정보를 직접 수집하지 않습니다. 광고 제거가 활성화되면 앱의 배너·전면 광고 표시를 중단합니다.
+        </p>
+        <p><span className="lang-tag">EN</span>
+          Ad removal is a one-time in-app purchase. Apple App Store or Google Play and RevenueCat process purchases, restoration and entitlement verification. This may involve a RevenueCat anonymous app user ID, product and transaction details, purchase timestamps, entitlements and device/app information. We do not directly collect full payment-card details. Activating ad removal stops banner and interstitial ad display in the app.
+        </p>
+        <p><span className="lang-tag">KR</span>
+          게임 프로필과 순위 기록은 서비스 제공에 필요한 동안 보관합니다. 내 페이지의 기록 삭제 기능을 사용하면 서버의 게임 프로필·플레이 기록과 기기의 게임 기록을 삭제합니다. 테마·광고 제거 상태 등 일부 설정은 유지되며, Supabase 인증 계정 및 서비스 제공자의 로그·백업, 스토어와 RevenueCat의 구매 기록까지 모두 삭제하는 기능은 아닙니다. 이후 순위 기능을 이용하면 새 프로필이 생성될 수 있습니다. 익명 계정·구매 관련 정보의 열람·삭제 등 요청은 hello@letpang.com으로 문의해 주세요. 본인 확인에 필요한 최소 정보로 처리하며, 법령상 보관 의무 또는 구매 복원 등 필요한 범위의 기록은 해당 목적·기간 동안 보관될 수 있습니다.
+        </p>
+        <p><span className="lang-tag">EN</span>
+          Game profiles and leaderboard records are retained while needed to provide the service. The record-deletion control on My Page deletes the server-side game profile and play records and clears local game records. Some settings, including theme and ad-removal status, remain. This control does not delete the Supabase authentication account, provider logs/backups or store/RevenueCat purchase records. Using rankings afterward may create a new profile. For access or deletion requests concerning anonymous accounts or purchase-related data, contact hello@letpang.com. We use the minimum information needed to verify requests. Records needed for legal obligations or purchase restoration may remain for those purposes and retention periods.
+        </p>
+        <p><span className="lang-tag">KR</span>
+          광고 제거는 일회성 앱 내 구입입니다. Apple App Store 또는 Google Play가 결제를 처리하고, RevenueCat은 익명 앱 사용자 식별자, 구입 상품·거래·구입 시각과 영수증 또는 구매 토큰, 구매·복원·환불 및 이용 권한 상태를 처리하여 구입을 검증하고 광고 제거와 구입 복원을 제공합니다. RevenueCat의 구매 통계에도 사용됩니다. 앱은 카드 번호나 은행 계좌 정보를 직접 수집하지 않습니다.
+        </p>
+        <p><span className="lang-tag">EN</span>
+          Ad removal is a one-time in-app purchase. Apple App Store or Google Play processes payment. RevenueCat processes an anonymous app user identifier, purchased products, transactions and dates, receipts or purchase tokens, purchase/restoration/refund and entitlement status to validate purchases, enable ad removal, restore purchases and provide purchase analytics. The app does not directly collect card or bank-account numbers.
+        </p>
+        <p><span className="lang-tag">KR</span>
+          위 정보는 각 기능을 제공하는 Supabase, Google, RevenueCat 및 해당 앱 스토어에서 처리되며, 제공자의 서버 위치에 따라 국외에서 처리될 수 있습니다. 자세한 처리·보관 사항은
+          {" "}<a href="https://supabase.com/privacy">Supabase 개인정보 처리방침</a>,{" "}
+          <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보 처리방침</a>,{" "}
+          <a href="https://www.revenuecat.com/privacy/">RevenueCat 개인정보 처리방침</a>,{" "}
+          <a href="https://www.apple.com/legal/privacy/">Apple 개인정보 처리방침</a>에서 확인할 수 있습니다.
+        </p>
+        <p><span className="lang-tag">EN</span>
+          Supabase, Google, RevenueCat and the applicable app store process information for their respective features. Processing may occur outside your country depending on provider server locations. See the{" "}
+          <a href="https://supabase.com/privacy">Supabase</a>,{" "}
+          <a href="https://policies.google.com/privacy">Google</a>,{" "}
+          <a href="https://www.revenuecat.com/privacy/">RevenueCat</a> and{" "}
+          <a href="https://www.apple.com/legal/privacy/">Apple</a> privacy policies for details.
+        </p>
+      </div>
+
       <div className="content-card">
-        <h2>6. Contact</h2>
+        <h2>7. Contact</h2>
         <p>
           <span className="lang-tag">EN</span>
           For privacy questions, contact{" "}
@@ -130,3 +185,4 @@ export default function PrivacyPage() {
     </div>
   );
 }
+
