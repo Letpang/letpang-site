@@ -6,6 +6,7 @@ const apps: Record<string, { appStoreUrl: string; playStoreUrl: string }> = {
   hangulpop: SITE.games.hangulPop,
   hanjapop: SITE.games.hanja,
   japanesepop: SITE.games.japanesePop,
+  younggwibang: SITE.games.younggwibang,
   wakppop: SITE.games.wakppop,
   colorsense: SITE.games.colorSense,
   gachapop: SITE.games.gachaPop,
