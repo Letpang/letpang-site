@@ -6,6 +6,13 @@
   "forceUpdate": true,
   "schemaVersion": 1,
   "apps": {
+    "younggwibang": {
+      "android": {
+        "latestVersion": "1.1.6",
+        "minimumVersion": "1.1.6",
+        "storeUrl": "https://play.google.com/store/apps/details?id=com.soujinne.hangulwordjoy"
+      }
+    },
     "hangeulpop": {
       "ios": {
         "latestVersion": "2.0.36",
