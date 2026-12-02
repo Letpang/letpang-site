@@ -27,8 +27,8 @@
     },
     "wakppop": {
       "ios": {
-        "latestVersion": "2.6.7",
-        "minimumVersion": "2.6.7",
+        "latestVersion": "2.6.8",
+        "minimumVersion": "2.6.8",
         "storeUrl": "https://apps.apple.com/app/id6755481318"
       },
       "android": {
@@ -39,8 +39,8 @@
     },
     "hangulpoptravel": {
       "ios": {
-        "latestVersion": "1.0.4",
-        "minimumVersion": "1.0.0",
+        "latestVersion": "1.0.6",
+        "minimumVersion": "1.0.6",
         "storeUrl": "https://apps.apple.com/app/id6829393248"
       },
       "android": {
