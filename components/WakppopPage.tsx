@@ -4,6 +4,7 @@ import { FaApple, FaGooglePlay } from "react-icons/fa6";
 import { ArrowIcon, ClayIcon } from "./StudioIcon";
 import { SITE } from "@/lib/site";
 import { wakppopDescriptions, wakppopFaq, wakppopNames, wakppopPaths, wakppopStructuredData, type WakppopLocale } from "@/lib/wakppop";
+import WakppopToyCatalog from "./WakppopToyCatalog";
 import WakppopCommunity from "./WakppopCommunity";
 import styles from "./WakppopPage.module.css";
 
@@ -28,12 +29,7 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
     <a href={game.playStoreUrl} className={`button ${styles.lightButton}`} target="_blank" rel="noopener noreferrer" aria-label={en ? "Get Wakppop on Google Play" : "왁뿌팝 Google Play에서 다운로드"}><FaGooglePlay className={styles.storeIcon} aria-hidden="true" />Google Play<span className="button-arrow"><ArrowIcon diagonal /></span></a>
   </div>;
 
-  const galleryCopy = {
-    ko: { title: "마음에 드는 왁뿌볼을 골라보세요", description: "분홍빛 하트, 오로라 조개, 노란 별. 왁뿌팝에서 모양과 배경이 다른 왁뿌볼을 만나요.", captions: ["딸기 하트", "오로라 조개", "별빛 레몬"], note: "한국어 버전의 실제 플레이 화면입니다. 설치 버전에 따라 화면이 다를 수 있어요.", install: "왁뿌팝 다운로드" },
-    en: { title: "Find your favorite wax ball", description: "A pink heart, an aurora shell, or a yellow star: explore wax balls with different shapes and backgrounds in Wakppop.", captions: ["Strawberry Heart", "Aurora Shell", "Starlight Lemon"], note: "Actual gameplay from the Korean version. Screens may vary by app version.", install: "Download Wakppop" },
-    ja: { title: "お気に入りのワックスボールを見つけよう", description: "ピンクのハート、オーロラの貝、黄色い星。形や背景の違うワックスボールをワップポップで楽しめます。", captions: ["いちごハート", "オーロラシェル", "星明かりレモン"], note: "韓国語版の実際のプレイ画面です。アプリのバージョンにより画面が異なる場合があります。", install: "ワップポップをダウンロード" },
-  }[locale];
-  const screenshotGallery = <section aria-labelledby="wax-gallery-title"><h2 id="wax-gallery-title">{galleryCopy.title}</h2><p className={styles.collectionNote}>{galleryCopy.description}</p><div className={styles.screenshotGallery}>{["wax-heart.png", "wax-shell.png", "wax-star.png"].map((file, index) => <figure key={file}><a href={`${media}${file}`} target="_blank" rel="noopener noreferrer"><Image src={`${media}${file}`} alt={`${wakppopNames[locale]} — ${galleryCopy.captions[index]}`} width={582} height={1260} sizes="(max-width: 600px) 75vw, 280px" /></a><figcaption>{galleryCopy.captions[index]}</figcaption></figure>)}</div><p className={styles.caption}>{galleryCopy.note}</p><div className={styles.actions} aria-label={galleryCopy.install}><a className="button button-dark" href={locale === "ja" ? "https://apps.apple.com/jp/app/id6755481318" : en ? "https://apps.apple.com/us/app/id6755481318" : game.appStoreUrl} target="_blank" rel="noopener noreferrer"><FaApple className={styles.storeIcon} aria-hidden="true" />App Store</a><a className={`button ${styles.lightButton}`} href={`${game.playStoreUrl}&hl=${locale}`} target="_blank" rel="noopener noreferrer"><FaGooglePlay className={styles.storeIcon} aria-hidden="true" />Google Play</a></div></section>;
+  const screenshotGallery = <WakppopToyCatalog locale={locale} />;
 
   const sectionNav = <nav className={styles.sectionNav} aria-label={en ? "Page sections" : locale === "ja" ? "ページ内メニュー" : "페이지 안내"}><a href="#wax-gallery-title">{en ? "Toys" : locale === "ja" ? "おもちゃ" : "장난감"}</a><Link href="/glossary">{en ? "Toy glossary (KO)" : locale === "ja" ? "用語辞典（韓国語）" : "장난감·소리 사전"}</Link><a href="#community">{en ? "Stories & requests" : locale === "ja" ? "お知らせ・リクエスト" : "소식·장난감 요청"}</a></nav>;
 
