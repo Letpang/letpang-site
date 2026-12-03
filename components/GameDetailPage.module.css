@@ -17,3 +17,5 @@
 .download h2,.download .eyebrow,.download>p{color:var(--game-ink)}
 @media(max-width:760px){.heroArt{max-width:480px;justify-self:center;width:100%}.features{grid-template-columns:1fr;gap:14px}.features article{padding:24px}.features h3{font-size:18px}.heroWord{font-size:120px}}
 @media(max-width:480px){.heroArt{padding:22px}.phone{width:210px;border-width:5px}.featureNumber{margin-bottom:20px}.features p{font-size:12.5px}}
+
+.release{border:1px solid var(--game-soft);background:var(--game-bg);border-radius:20px;padding:24px 28px;color:var(--game-ink)}.release>div{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.release strong{font-size:18px}.release time{font-size:12px;opacity:.75}.release ul{padding-left:18px;font-size:13px;line-height:1.9;margin:14px 0}.release a{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700}.release svg{width:14px;height:14px}@media(max-width:600px){.release{padding:20px}.release strong{font-size:16px}}

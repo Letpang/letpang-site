@@ -10,6 +10,7 @@ export type GamePage = {
   storeName: string;
   icon: string;
   screen: { src: string; width: number; height: number; alt: string };
+  release?: { version: string; date: string; platform: string; notes: string[] };
   extraArt?: { src: string; width: number; height: number; alt: string };
   appStoreUrl?: string;
   playStoreUrl?: string;
@@ -99,6 +100,7 @@ export const gamePages: GamePage[] = [
   },
   {
     slug: "hangulpop-travel", name: "한글팝 트래블", englishName: "Hangul Pop Travel", storeName: "한글팝: 여행 한국어",
+    release: { version: "1.0.7", date: "2026-12-03", platform: "Android", notes: ["대화 음성을 자동으로 재생해요.", "정답을 맞힌 뒤 다음 학습으로 더 간결하게 이어져요.", "장면 그림과 화면 여백, 휴대폰 상단 버튼을 다듬었어요."] },
     icon: g.hangulPopTravel.iconUrl,
     screen: { src: "/screens/hangul-pop-travel.jpg", width: 393, height: 852, alt: "한국 여행 상황별 한국어를 배우는 한글팝 트래블 화면" },
     appStoreUrl: g.hangulPopTravel.appStoreUrl, playStoreUrl: g.hangulPopTravel.playStoreUrl,
@@ -114,7 +116,7 @@ export const gamePages: GamePage[] = [
     featuresTitle: ["듣고, 만들고,", "직접 말해 보는 여행 한국어."],
     features: [
       { title: "8개 여행지 80개 상황", text: "공항 수하물 찾기, 카페 주문, 길 묻기처럼 여행에서 실제로 마주치는 장면으로 구성했어요." },
-      { title: "듣고 문장을 만들어요", text: "한국어 대화를 듣고 단어 조각을 골라 문장을 완성한 뒤, 정답 바로 아래에서 소리 내어 말해 봐요." },
+      { title: "듣고 문장을 만들어요", text: "자동 재생되는 한국어 대화를 듣고 단어 조각으로 문장을 완성해요. 정답 후에는 더 간결한 흐름으로 다음 학습을 이어가요." },
       { title: "말하기 일치율", text: "음성 인식으로 내가 말한 문장과 연습 문장이 얼마나 일치하는지 보여줘요. 원어민 발음 점수가 아닌 문장 비교 결과예요." },
       { title: "한글 명함·저장한 표현", text: "이름, 캐릭터, 짧은 소개를 담은 한글 명함을 이미지로 저장해 공유하고, 자주 쓰는 표현은 큰 글씨로 꺼내 보여줄 수 있어요." },
     ],

@@ -58,9 +58,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     },
   ];
-  const koreanOnly: MetadataRoute.Sitemap = gamePages.map(({ slug }) => ({
+  const koreanOnly: MetadataRoute.Sitemap = gamePages.map(({ slug, release }) => ({
     url: `${baseUrl}${gamePagePath(slug)}`,
-    lastModified: new Date("2026-12-01T00:00:00+09:00"),
+    lastModified: new Date(release ? `${release.date}T00:00:00+09:00` : "2026-12-01T00:00:00+09:00"),
     changeFrequency: "monthly",
     priority: 0.9,
   }));
