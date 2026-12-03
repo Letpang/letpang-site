@@ -29,11 +29,11 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
 
   if (locale === "ja") return <div className={styles.page} lang="ja">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(wakppopStructuredData(locale)).replace(/</g, "\\u003c") }} />
-    <nav className={styles.breadcrumb} aria-label="パンくずリスト"><Link href="/">Letpang Studio</Link><span aria-hidden="true">/</span><span>{wakppopNames.ja}</span></nav>
+    <nav className={styles.breadcrumb} aria-label="パンくずリスト"><Link href="/ja">Letpang Studio</Link><span aria-hidden="true">/</span><span>{wakppopNames.ja}</span></nav>
     <section className={styles.hero}>
       <div className={styles.heroCopy}>
         <div className={styles.appIdentity}><Image src={game.iconUrl} alt="" width={52} height={52} priority /><p>ワップポップ<span>BY LETPANG STUDIO</span></p></div>
-        <h1>スクイーズ・スライム<br /><span>ASMRゲーム</span></h1>
+        <h1>ワックスボール・スクイーズ<br /><span>ASMRゲーム</span></h1>
         <p className={styles.lead}>{wakppopDescriptions.ja}</p>
         <div className={styles.actions}>
           <a href="https://apps.apple.com/jp/app/id6755481318" className="button button-dark"><FaApple className={styles.storeIcon} aria-hidden="true" />App Store</a>
@@ -48,7 +48,8 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
       </figure>
     </section>
     <section className={styles.intro}><h2>パリッ、ぷにっ、トントン。</h2><p>ワックスボールの殻を割ったり、スライムを指で伸ばしたり。食べ物の形をしたキーキャップをタップして音を楽しめます。デザートを合体させるゲームや、ウサギのジャンプなど、8種類のミニゲームもあります。</p></section>
-    <section className={styles.faq}><h2>よくある質問</h2><div className="support-faq">{wakppopFaq.ja.map(({ q, a }) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+    <section className={styles.watch}><div><h2>実際のプレイを動画で見る</h2><p>ワックスボールやスクイーズ、スライムの遊び方を確認できます。</p></div><div className={styles.videoLinks}><a href="https://youtu.be/FUXaZHbbfpU" target="_blank" rel="noopener noreferrer"><span>YOUTUBE · ASMR</span><strong>アプリの音を聴く</strong><ArrowIcon diagonal /></a></div></section>
+    <section className={styles.faq}><h2>よくある質問</h2><div className="support-faq">{wakppopFaq.ja.map(({ q, a }) => <details key={q} open><summary>{q}</summary><p>{a}</p></details>)}</div></section>
     <div className={styles.bottomLinks}><Link href="/#games" className="text-link">レットパンスタジオのゲーム</Link><Link href="/en/privacy" className="text-link">プライバシーポリシー（英語）</Link><Link href="/en/support" className="text-link">サポート（英語）</Link></div>
   </div>;
 
@@ -60,7 +61,7 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
       <div className={styles.heroCopy}>
         <p className="eyebrow"><span className="status-dot" /> {en ? "WHAT’S NEW · VERSION 2.6.0" : "새로운 업데이트 · 2.6.0"}</p>
         <div className={styles.appIdentity}><Image src={game.iconUrl} alt="" width={52} height={52} priority /><p>{en ? "Wakppop" : "왁뿌팝"}<span>BY LETPANG STUDIO</span></p></div>
-        <h1 id="wakppop-title">{en ? <>Squish. Stretch.<br /><span>A little world of play.</span></> : <>꾹, 쭉, 톡.<br /><span>손끝으로 즐기는<br />작은 놀이터.</span></>}</h1>
+        <h1 id="wakppop-title">{en ? <>Wax ball ASMR.<br /><span>Squish, stretch &amp; play.</span></> : <>왁뿌볼 게임, 왁뿌팝.<br /><span>깨고, 누르고,<br />소리로 즐겨요.</span></>}</h1>
         <p className={styles.lead}>{wakppopDescriptions[locale]}</p>
         <p className={styles.lead}>{en ? "Choose from 220 toys, explore themed backgrounds, and listen to a different sound with each keycap. Then fill orders in the redesigned Squishy Order Shop." : "장난감 220종을 골라 테마 배경에서 즐기고, 키캡마다 다른 소리를 들어보세요. 새로워진 말랑 주문소에서는 말랑이를 합쳐 손님의 주문을 완성해요."}</p>
         {downloadButtons}{languageLinks}<p className={styles.fineprint}>{en ? "Check your store for update availability. Free download with ads and optional in-app purchases." : "업데이트 제공 여부는 스토어에서 확인해 주세요. 무료 다운로드 · 광고 및 선택형 인앱 구매 포함"}</p>

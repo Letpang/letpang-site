@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/games/wakppop`,
-      lastModified: new Date("2026-10-24T00:00:00+09:00"),
+      lastModified: new Date("2026-12-03T17:10:00+09:00"),
       changeFrequency: "monthly",
       priority: 0.9,
     },
@@ -62,11 +62,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly",
     priority: 0.9,
   }));
-  return [...pages.flatMap(page => {
+  return [...pages.flatMap((page): MetadataRoute.Sitemap => {
     const path = page.url.slice(baseUrl.length);
     if (path === wakppopPath) {
       const languages = Object.fromEntries(Object.entries(wakppopPaths).map(([language, route]) => [language, `${baseUrl}${route}`]));
-      return Object.values(languages).map(url => ({ ...page, url, alternates: { languages } }));
+      return Object.values(languages).map(url => ({ ...page, url, alternates: { languages: { ...languages, "x-default": `${baseUrl}${wakppopPaths.en}` } } }));
     }
     const englishUrl = `${baseUrl}/en${path}`;
     if (["", "/about", "/support"].includes(path)) {
