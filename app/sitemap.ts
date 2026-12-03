@@ -1,5 +1,6 @@
 // app/sitemap.ts
 import type { MetadataRoute } from "next";
+import { glossaryEntries } from "@/lib/toy-glossary";
 import { wakppopPath, wakppopPaths } from "@/lib/wakppop";
 import { gamePagePath, gamePages } from "@/lib/gamePages";
 
@@ -76,5 +77,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
     const alternates = { languages: { ko: page.url, en: englishUrl } };
     return [{ ...page, alternates }, { ...page, url: englishUrl, alternates }];
-  }), ...koreanOnly];
+  }), ...koreanOnly, ...["/glossary", ...glossaryEntries.map(entry => `/glossary/${entry.id}`)].map(path => ({ url: `${baseUrl}${path}`, lastModified: new Date("2026-12-03T22:00:00+09:00"), changeFrequency: "monthly" as const, priority: path === "/glossary" ? 0.8 : 0.6 }))];
 }
