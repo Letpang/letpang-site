@@ -32,3 +32,7 @@
 @media(max-width:700px) { .grid{grid-template-columns:repeat(3,minmax(0,1fr));} .toolbar input{width:100%;} .total{font-size:34px;} }
 @media(max-width:480px) { .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;} .heading{align-items:flex-start;} .total{display:none;} .filters{gap:6px;} .filters button{padding:8px 11px;font-size:12px;} .card{border-radius:18px;} .card figcaption{padding:11px 12px 14px;} .visual{padding:12px;} .catalog{padding:20px 0;} }
 @media(prefers-reduced-motion:reduce) { .card{transition:none;} .card:hover{transform:none;} }
+
+/* The four legacy sphere textures include a baked checker fringe. A circular
+   presentation mask excludes only that damaged rim, preserving the source art. */
+.visual .cleanRound { clip-path:circle(41% at 50% 50%); }
