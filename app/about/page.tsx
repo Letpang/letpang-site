@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { ClayIcon } from "@/components/StudioIcon";
 
 export const metadata = {
+  alternates: { canonical: "/about", languages: { ko: "/about", en: "/en/about", ja: "/ja/about", "x-default": "/en/about" } },
   title: "스튜디오 소개",
   description: "한글팝, 한자팝, 왁뿌팝, Color Sense를 만드는 렛팡 스튜디오. 배움과 놀이, 잠깐의 휴식을 게임에 담습니다.",
 };

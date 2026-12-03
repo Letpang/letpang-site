@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, Clock3, Image as ImageIcon,
 import { SITE } from "@/lib/site";
 
 export const metadata = {
+  alternates: { canonical: "/support", languages: { ko: "/support", en: "/en/support", ja: "/ja/support", "x-default": "/en/support" } },
   title: "고객지원",
   description: "렛팡 게임 이용 중 궁금한 점이나 불편한 점을 알려주세요. 게임별 문의와 협업 제안을 안내합니다.",
 };

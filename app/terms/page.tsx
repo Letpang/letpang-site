@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+export const metadata = { title: "이용약관", alternates: { canonical: "/terms", languages: { ko: "/terms", en: "/en/terms" } } };
+
 export default function TermsPage() {
   const effectiveDate = "2026-01-07";
 

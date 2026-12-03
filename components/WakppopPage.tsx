@@ -27,7 +27,7 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
   const screenshotGallery = <WakppopToyCatalog locale={locale} />;
 
   const glossaryCard = <Link href="/glossary" className={styles.glossaryCard}>
-    <span className={styles.glossaryMark} aria-hidden="true">Aa<span>가나다</span></span>
+    <span className={styles.glossaryMark} aria-hidden="true">Aa<span>{locale === "ja" ? "あいう" : en ? "ABC" : "가나다"}</span></span>
     <span className={styles.glossaryCopy}><span className={styles.glossaryEyebrow}>{en ? "THE TOY & ASMR DICTIONARY · 84 TERMS" : locale === "ja" ? "おもちゃ・ASMR辞典 · 84語" : "알수록 더 재미있는 · 84가지 용어"}</span><strong>{en ? "Squishy? Crunchy? Find out here." : locale === "ja" ? "スクイーズ？クランチ？用語を調べよう" : "말랑이? 크런치? 장난감·소리 용어사전"}</strong><span>{en ? "Explore textures, materials and ASMR words in our Korean glossary." : locale === "ja" ? "質感・素材・ASMRの言葉を韓国語の用語辞典で紹介します。" : "왁뿌볼부터 버터 슬라임, 뽀각뽀각한 소리까지. 궁금했던 말들을 쉽게 찾아보세요."}</span></span>
     <span className={styles.glossaryCta}>{en ? "Open glossary" : locale === "ja" ? "辞典を見る" : "용어사전 둘러보기"}<ArrowIcon diagonal /></span>
   </Link>;
@@ -40,7 +40,7 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
     <section className={styles.hero}>
       <div className={styles.heroCopy}>
         <div className={styles.appIdentity}><Image src={game.iconUrl} alt="" width={52} height={52} priority /><p>ワップポップ<span>BY LETPANG STUDIO</span></p></div>
-        <h1>ワックスボール・スクイーズ<br /><span>ASMRゲーム</span></h1>
+        <h1>スクイーズゲーム、<br /><span>ワップポップ</span></h1>
         <p className={styles.lead}>{wakppopDescriptions.ja}</p>
         <div className={styles.actions}>
           <a href="https://apps.apple.com/jp/app/id6755481318" className="button button-dark"><FaApple className={styles.storeIcon} aria-hidden="true" />App Store</a>
@@ -58,6 +58,7 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
     {glossaryCard}
     {sectionNav}
     {screenshotGallery}
+    <div className={styles.gameList}><p>8種類のミニゲーム</p><ul>{["ワップマージ", "ワップバブル", "キーキャップリズム", "ワップラン", "ワップフライ", "ワップスカイ", "スクイーズドラッグマージ", "スクイーズ注文ショップ"].map(name => <li key={name}>{name}</li>)}</ul></div>
     <section className={styles.watch}><div><h2>実際のプレイを動画で見る</h2><p>ワックスボールやスクイーズ、スライムの遊び方を確認できます。</p></div><div className={styles.videoLinks}><a href="https://youtu.be/FUXaZHbbfpU" target="_blank" rel="noopener noreferrer"><span>YOUTUBE · ASMR</span><strong>アプリの音を聴く</strong><ArrowIcon diagonal /></a></div></section>
     <WakppopCommunity locale={locale} />
     <section className={styles.faq}><h2>よくある質問</h2><div className="support-faq">{wakppopFaq.ja.map(({ q, a }) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>

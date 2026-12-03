@@ -42,6 +42,7 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "https://www.letpang.com",
+    languages: { ko: "/", en: "/en", ja: "/ja", "x-default": "/en" },
   },
   verification: {
     other: {

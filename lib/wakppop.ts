@@ -45,7 +45,7 @@ export function wakppopMetadata(locale: WakppopLocale): Metadata {
   const title = {
     ko: "왁뿌볼 게임 왁뿌팝 — 말랑이·슬라임·키캡 ASMR",
     en: "Wakppop — Wax Ball ASMR Game, Squishy & Slime",
-    ja: "ワップポップ — ワックスボール・スクイーズ ASMRゲーム",
+    ja: "ワップポップ — スクイーズゲーム・スライム・ワックスボール ASMR",
   }[locale];
   const description = wakppopDescriptions[locale];
   const image = { url: "/screens/wakppop/og.jpg", width: 1200, height: 630, alt: title };

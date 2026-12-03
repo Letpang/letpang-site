@@ -6,7 +6,7 @@ import GameCard from "@/components/GameCard";
 import { ArrowIcon, ClayIcon } from "@/components/StudioIcon";
 import { englishGames } from "@/lib/english-games";
 import { SITE } from "@/lib/site";
-export const metadata = { alternates: { canonical: "/en", languages: { ko: "/", en: "/en" } } };
+export const metadata = { alternates: { canonical: "/en", languages: { ko: "/", en: "/en", ja: "/ja", "x-default": "/en" } } };
 
 export default function EnglishHome() {
   return <div className="studio-home">

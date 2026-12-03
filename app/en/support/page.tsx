@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, Clock3, Image as ImageIcon, Mail, MessageCircle, MonitorSmartphone } from "lucide-react";
 import { englishGames } from "@/lib/english-games";
 import { SITE } from "@/lib/site";
-export const metadata = { title: "Support", alternates: { canonical: "/en/support", languages: { ko: "/support", en: "/en/support" } } };
+export const metadata = { title: "Support", alternates: { canonical: "/en/support", languages: { ko: "/support", en: "/en/support", ja: "/ja/support", "x-default": "/en/support" } } };
 function supportLink(name: string) { return `mailto:${SITE.email}?subject=${encodeURIComponent(`[${name}] Support`)}&body=${encodeURIComponent(`Game: ${name}\nDevice model:\nOS / app version:\n\nWhat happened?\n\n`)}`; }
 export default function EnglishSupport() {
   return <div className="studio-subpage support-page">

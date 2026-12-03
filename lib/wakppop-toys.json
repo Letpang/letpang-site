@@ -1,716 +1,818 @@
 [
   {
     "name": "솜사탕",
-    "english": "Ball Real Cotton Candy",
+    "english": "Cotton Candy",
     "category": "wax",
     "image": "/toys/wakppop/ball-real-cotton-candy.webp",
-    "presentation": "clean-round"
+    "presentation": "clean-round",
+    "japanese": "わたあめ"
   },
   {
     "name": "마카롱",
-    "english": "Ball Real Macaron",
+    "english": "Macaron",
     "category": "wax",
     "image": "/toys/wakppop/ball-real-macaron.webp",
-    "presentation": "clean-round"
+    "presentation": "clean-round",
+    "japanese": "マカロン"
   },
   {
     "name": "딸기 하트",
-    "english": "Heart V1",
+    "english": "Strawberry Heart",
     "category": "wax",
     "image": "/toys/wakppop/wakppu-shapes--heart-v1.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "いちごハート"
   },
   {
     "name": "꿀젤리 곰",
-    "english": "Bear V1",
+    "english": "Honey Jelly Bear",
     "category": "wax",
     "image": "/toys/wakppop/wakppu-shapes--bear-v1.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "はちみつゼリーのくま"
   },
   {
     "name": "화이트핑크",
-    "english": "Ball Real White Pink",
+    "english": "White Pink",
     "category": "wax",
     "image": "/toys/wakppop/ball-real-white-pink.webp",
-    "presentation": "clean-round"
+    "presentation": "clean-round",
+    "japanese": "ホワイトピンク"
   },
   {
     "name": "오로라 조개",
-    "english": "Shell V1",
+    "english": "Aurora Shell",
     "category": "wax",
     "image": "/toys/wakppop/wakppu-shapes--shell-v1.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "オーロラシェル"
   },
   {
     "name": "청포도 펄라이트",
-    "english": "Ball Real Perlite Grape",
+    "english": "Green Grape Perlite",
     "category": "wax",
     "image": "/toys/wakppop/ball-real-perlite-grape.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "マスカットパーライト"
   },
   {
     "name": "블루소다 펄라이트",
-    "english": "Ball Real Perlite Blue",
+    "english": "Blue Soda Perlite",
     "category": "wax",
     "image": "/toys/wakppop/ball-real-perlite-blue.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ブルーソーダパーライト"
   },
   {
     "name": "빨간사과",
-    "english": "Ball Real Red Apple",
+    "english": "Red Apple",
     "category": "wax",
     "image": "/toys/wakppop/ball-real-red-apple.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "赤りんご"
   },
   {
     "name": "별빛 레몬",
-    "english": "Star V2",
+    "english": "Starlight Lemon",
     "category": "wax",
     "image": "/toys/wakppop/wakppu-shapes--star-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "星明かりレモン"
   },
   {
     "name": "딸기소다 펄라이트",
-    "english": "Ball Real Perlite Strawberry",
+    "english": "Strawberry Soda Perlite",
     "category": "wax",
     "image": "/toys/wakppop/ball-real-perlite-strawberry.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "いちごソーダパーライト"
   },
   {
     "name": "아이스크림",
-    "english": "Icecream",
+    "english": "Ice Cream",
     "category": "wax",
     "image": "/toys/wakppop/confections-20261025--icecream.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "アイスクリーム"
   },
   {
     "name": "라벤더 오로라",
-    "english": "Ball Real Perlite Lavender",
+    "english": "Lavender Aurora",
     "category": "wax",
     "image": "/toys/wakppop/ball-real-perlite-lavender.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ラベンダーオーロラ"
   },
   {
     "name": "복숭아 꽃",
-    "english": "Flower V2",
+    "english": "Peach Blossom",
     "category": "wax",
     "image": "/toys/wakppop/wakppu-shapes--flower-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "桃の花"
   },
   {
     "name": "민트초코",
-    "english": "Mint",
+    "english": "Mint Chocolate",
     "category": "wax",
     "image": "/toys/wakppop/confections-20261025--mint.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ミントチョコ"
   },
   {
     "name": "초코딸기",
-    "english": "Chocostrawberry",
+    "english": "Chocolate Strawberry",
     "category": "wax",
     "image": "/toys/wakppop/confections-20261025--chocostrawberry.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "チョコいちご"
   },
   {
     "name": "초코",
-    "english": "Choco",
+    "english": "Chocolate",
     "category": "wax",
     "image": "/toys/wakppop/confections-20261025--choco.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "チョコレート"
   },
   {
     "name": "블루핑크",
-    "english": "Ball Real Blue Pink",
+    "english": "Blue Pink",
     "category": "wax",
     "image": "/toys/wakppop/ball-real-blue-pink.webp",
-    "presentation": "clean-round"
+    "presentation": "clean-round",
+    "japanese": "ブルーピンク"
   },
   {
     "name": "소다 구름",
-    "english": "Cloud V1",
+    "english": "Soda Cloud",
     "category": "wax",
     "image": "/toys/wakppop/wakppu-shapes--cloud-v1.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ソーダの雲"
   },
   {
     "name": "복숭아밀크 펄라이트",
-    "english": "Ball Real Perlite Peach",
+    "english": "Peach Milk Perlite",
     "category": "wax",
     "image": "/toys/wakppop/ball-real-perlite-peach.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ピーチミルクパーライト"
   },
   {
     "name": "두쫀쿠",
-    "english": "Cookie Soft V5",
+    "english": "Chewy Chocolate Cookie",
     "category": "wax",
     "image": "/toys/wakppop/confections-20261025--cookie-soft-v5.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "もちもちチョコクッキー"
   },
   {
     "name": "레몬 펄라이트",
-    "english": "Ball Real Perlite Lemon",
+    "english": "Lemon Perlite",
     "category": "wax",
     "image": "/toys/wakppop/ball-real-perlite-lemon.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "レモンパーライト"
   },
   {
     "name": "청사과",
-    "english": "Ball Real Green Apple",
+    "english": "Green Apple",
     "category": "wax",
     "image": "/toys/wakppop/ball-real-green-apple.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "青りんご"
   },
   {
     "name": "무지개",
     "english": "Rainbow",
     "category": "wax",
     "image": "/toys/wakppop/confections-20261025--rainbow.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "レインボー"
   },
   {
     "name": "연어초밥",
-    "english": "Key Food Salmon Sushi",
+    "english": "Salmon Sushi",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-salmon-sushi.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "サーモン寿司"
   },
   {
     "name": "페퍼로니 피자",
-    "english": "Key Food Pizza",
+    "english": "Pepperoni Pizza",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-pizza.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ペパロニピザ"
   },
   {
     "name": "라벤더 마카롱",
-    "english": "Key Food Macaron",
+    "english": "Lavender Macaron",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-macaron.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ラベンダーマカロン"
   },
   {
     "name": "딸기 케이크",
-    "english": "Key Food Strawberry Cake",
+    "english": "Strawberry Cake",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-strawberry-cake.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "いちごケーキ"
   },
   {
     "name": "카라멜 푸딩",
-    "english": "Key Food Pudding",
+    "english": "Caramel Pudding",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-pudding.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "キャラメルプリン"
   },
   {
     "name": "복숭아",
-    "english": "Key Food Peach",
+    "english": "Peach",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-peach.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "桃"
   },
   {
     "name": "초코 도넛",
-    "english": "Key Food Choco Donut",
+    "english": "Chocolate Donut",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-choco-donut.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "チョコドーナツ"
   },
   {
     "name": "말차라떼",
-    "english": "Key Food Matcha Latte",
+    "english": "Matcha Latte",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-matcha-latte.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "抹茶ラテ"
   },
   {
     "name": "붕어빵",
-    "english": "Key Food Bungeoppang",
+    "english": "Fish-shaped Pastry",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-bungeoppang.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "たい焼き"
   },
   {
     "name": "사쿠라 젤리",
-    "english": "Key Food Sakura Jelly",
+    "english": "Sakura Jelly",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-sakura-jelly.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "さくらゼリー"
   },
   {
     "name": "버터토스트",
-    "english": "Key Food Butter Toast",
+    "english": "Butter Toast",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-butter-toast.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "バタートースト"
   },
   {
     "name": "감자튀김",
-    "english": "Key Food Fries",
+    "english": "French Fries",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-fries.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "フライドポテト"
   },
   {
     "name": "허니 와플",
-    "english": "Key Food Waffle",
+    "english": "Honey Waffle",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-waffle-thumb.svg",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "はちみつワッフル"
   },
   {
     "name": "블루베리 타르트",
-    "english": "Key Food Blueberry Tart",
+    "english": "Blueberry Tart",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-blueberry-tart-thumb.svg",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ブルーベリータルト"
   },
   {
     "name": "레몬 캔디",
-    "english": "Key Food Lemon Candy",
+    "english": "Lemon Candy",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-lemon-candy-thumb.svg",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "レモンキャンディ"
   },
   {
     "name": "체리 크림",
-    "english": "Key Food Cherry Cream",
+    "english": "Cherry Cream",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-cherry-cream-thumb.svg",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "チェリークリーム"
   },
   {
     "name": "멜론빵",
-    "english": "Key Food Melonpan",
+    "english": "Melon Bread",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-melonpan-thumb.svg",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "メロンパン"
   },
   {
     "name": "시나몬롤",
-    "english": "Key Food Cinnamon Roll",
+    "english": "Cinnamon Roll",
     "category": "keycap",
     "image": "/toys/wakppop/key-food-cinnamon-roll-thumb.svg",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "シナモンロール"
   },
   {
     "name": "복숭아 토끼",
     "english": "Peach Bunny",
     "category": "wax",
     "image": "/toys/wakppop/wakppu-new-20261025--peach-bunny.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "桃うさぎ"
   },
   {
     "name": "달빛 고래",
-    "english": "Moon Whale",
+    "english": "Moonlight Whale",
     "category": "wax",
     "image": "/toys/wakppop/wakppu-new-20261025--moon-whale.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "月明かりのくじら"
   },
   {
     "name": "벚꽃 나비",
     "english": "Sakura Butterfly",
     "category": "wax",
     "image": "/toys/wakppop/wakppu-new-20261025--sakura-butterfly.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "さくらの蝶"
   },
   {
     "name": "별사탕 유니콘",
-    "english": "Starlight Unicorn",
+    "english": "Sugar Star Unicorn",
     "category": "wax",
     "image": "/toys/wakppop/wakppu-new-20261025--starlight-unicorn.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "星砂糖のユニコーン"
   },
   {
     "name": "라임 거북이",
     "english": "Lime Turtle",
     "category": "wax",
     "image": "/toys/wakppop/wakppu-new-20261025--lime-turtle.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ライムのかめ"
   },
   {
     "name": "진주 리본",
     "english": "Pearl Bow",
     "category": "wax",
     "image": "/toys/wakppop/wakppu-new-20261025--pearl-bow.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "パールリボン"
   },
   {
     "name": "얼음 말랑이",
-    "english": "Ice",
+    "english": "Ice Squishy",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--ice.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "氷スクイーズ"
   },
   {
     "name": "버터바",
-    "english": "Squishy",
+    "english": "Butter Bar",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--squishy.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "バターバー"
   },
   {
     "name": "치즈 말랑이",
-    "english": "Cheese",
+    "english": "Cheese Squishy",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--cheese.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "チーズスクイーズ"
   },
   {
     "name": "마시멜로",
     "english": "Marshmallow",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--marshmallow.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "マシュマロ"
   },
   {
     "name": "우유 식빵",
-    "english": "Toast",
+    "english": "Milk Bread",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--toast.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ミルク食パン"
   },
   {
     "name": "딸기 우유",
-    "english": "Carton",
+    "english": "Strawberry Milk",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--carton.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "いちごミルク"
   },
   {
     "name": "허니칩",
-    "english": "Pouch",
+    "english": "Honey Chips",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--pouch.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ハニーチップ"
   },
   {
     "name": "카라멜 푸딩",
-    "english": "Pudding",
+    "english": "Caramel Pudding",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--pudding.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "キャラメルプリン"
   },
   {
     "name": "복숭아 말랑이",
-    "english": "Peach Soft",
+    "english": "Peach Squishy",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--peach-soft.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "桃スクイーズ"
   },
   {
     "name": "딸기 말랑이",
-    "english": "Berry Soft",
+    "english": "Strawberry Squishy",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--berry-soft.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "いちごスクイーズ"
   },
   {
     "name": "냥냥 발바닥",
-    "english": "Paw",
+    "english": "Kitty Paw",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--paw.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ねこの肉球"
   },
   {
     "name": "구름 말랑이",
-    "english": "Cloud Soft",
+    "english": "Cloud Squishy",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--cloud-soft.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "雲スクイーズ"
   },
   {
     "name": "딸기 토끼",
     "english": "Strawberry Bunny",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--strawberry-bunny.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "いちごうさぎ"
   },
   {
     "name": "졸린 고양이",
     "english": "Sleepy Cat",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--sleepy-cat.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "おねむなねこ"
   },
   {
     "name": "아기 물범",
     "english": "Baby Seal",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--baby-seal.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "赤ちゃんあざらし"
   },
   {
     "name": "시바 찐빵",
     "english": "Shiba Bun",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--shiba-bun.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "柴犬まんじゅう"
   },
   {
     "name": "레몬 오리",
     "english": "Lemon Duck",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--lemon-duck.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "レモンのあひる"
   },
   {
     "name": "판다 모찌",
     "english": "Panda Mochi",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--panda-mochi.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "パンダもち"
   },
   {
     "name": "말차 롤케이크",
-    "english": "Matcha Roll",
+    "english": "Matcha Roll Cake",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--matcha-roll.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "抹茶ロールケーキ"
   },
   {
     "name": "블루베리 타르트",
-    "english": "Blueberry Tart Soft",
+    "english": "Blueberry Tart",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--blueberry-tart-soft.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ブルーベリータルト"
   },
   {
     "name": "벚꽃 마카롱",
     "english": "Sakura Macaron",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--sakura-macaron.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "さくらマカロン"
   },
   {
     "name": "별 쿠션",
     "english": "Star Cushion",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--star-cushion.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "星のクッション"
   },
   {
     "name": "아기 펭귄",
-    "english": "Penguin Soft",
+    "english": "Baby Penguin",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--penguin-soft.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "赤ちゃんペンギン"
   },
   {
     "name": "소다 고래",
-    "english": "Whale Soft",
+    "english": "Soda Whale",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--whale-soft.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ソーダのくじら"
   },
   {
     "name": "카피바라 온천",
     "english": "Capybara Spa",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--capybara-spa.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "カピバラ温泉"
   },
   {
     "name": "우파루파 말랑이",
-    "english": "Axolotl Soft",
+    "english": "Axolotl Squishy",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--axolotl-soft.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ウーパールーパースクイーズ"
   },
   {
     "name": "개구리 모찌",
     "english": "Frog Mochi",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--frog-mochi.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "かえるもち"
   },
   {
     "name": "복숭아 햄스터",
     "english": "Peach Hamster",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--peach-hamster.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "桃ハムスター"
   },
   {
     "name": "딸기 버섯 말랑이",
     "english": "Strawberry Mushroom",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--strawberry-mushroom.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "いちごきのこ"
   },
   {
     "name": "소다 하트 쿠션",
     "english": "Soda Heart Cushion",
     "category": "squishy",
     "image": "/toys/wakppop/squishy-studio-20261025--soda-heart-cushion.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ソーダハートクッション"
   },
   {
     "name": "소다 슬라임",
     "english": "Soda Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--soda-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ソーダスライム"
   },
   {
     "name": "벚꽃 슬라임",
     "english": "Sakura Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--sakura-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "さくらスライム"
   },
   {
     "name": "라벤더 슬라임",
     "english": "Lavender Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--lavender-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ラベンダースライム"
   },
   {
     "name": "멜론 슬라임",
     "english": "Melon Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--melon-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "メロンスライム"
   },
   {
     "name": "밀크티 슬라임",
-    "english": "Tea Slime",
+    "english": "Milk Tea Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--tea-slime-inside-v3.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ミルクティースライム"
   },
   {
     "name": "오로라 슬라임",
     "english": "Aurora Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--aurora-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "オーロラスライム"
   },
   {
     "name": "딸기 크림 슬라임",
     "english": "Strawberry Cream Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--strawberry-cream-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "いちごクリームスライム"
   },
   {
     "name": "블루베리 요거트 슬라임",
     "english": "Blueberry Yogurt Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--blueberry-yogurt-slime-inside-v3.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ブルーベリーヨーグルトスライム"
   },
   {
     "name": "레몬 젤리 슬라임",
     "english": "Lemon Jelly Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--lemon-jelly-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "レモンゼリースライム"
   },
   {
     "name": "청포도 젤리 슬라임",
-    "english": "Grape Jelly Slime",
+    "english": "Green Grape Jelly Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--grape-jelly-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "マスカットゼリースライム"
   },
   {
     "name": "복숭아 소다 슬라임",
     "english": "Peach Soda Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--peach-soda-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ピーチソーダスライム"
   },
   {
     "name": "수박 젤리 슬라임",
     "english": "Watermelon Jelly Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--watermelon-jelly-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "すいかゼリースライム"
   },
   {
     "name": "민트 밀크 슬라임",
     "english": "Mint Milk Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--mint-milk-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ミントミルクスライム"
   },
   {
     "name": "허니 버터 슬라임",
     "english": "Honey Butter Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--honey-butter-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ハニーバタースライム"
   },
   {
     "name": "로즈 젤리 슬라임",
     "english": "Rose Jelly Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--rose-jelly-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ローズゼリースライム"
   },
   {
     "name": "별빛 은하 슬라임",
     "english": "Galaxy Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--galaxy-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "銀河スライム"
   },
   {
     "name": "인어 진주 슬라임",
     "english": "Mermaid Pearl Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--mermaid-pearl-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "人魚のパールスライム"
   },
   {
     "name": "무지개 버블 슬라임",
     "english": "Rainbow Bubble Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--rainbow-bubble-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "レインボーバブルスライム"
   },
   {
     "name": "체리 소다 슬라임",
     "english": "Cherry Soda Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--cherry-soda-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "チェリーソーダスライム"
   },
   {
     "name": "오렌지 에이드 슬라임",
     "english": "Orange Ade Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--orange-ade-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "オレンジエードスライム"
   },
   {
     "name": "파인애플 젤리 슬라임",
     "english": "Pineapple Jelly Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--pineapple-jelly-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "パイナップルゼリースライム"
   },
   {
     "name": "코코넛 밀크 슬라임",
     "english": "Coconut Milk Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--coconut-milk-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "ココナッツミルクスライム"
   },
   {
     "name": "눈꽃 크리스탈 슬라임",
     "english": "Snow Crystal Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--snow-crystal-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "雪の結晶スライム"
   },
   {
     "name": "네잎클로버 슬라임",
-    "english": "Clover Jelly Slime",
+    "english": "Four-leaf Clover Slime",
     "category": "slime",
     "image": "/toys/wakppop/slime-studio-20261025--clover-jelly-slime-inside-v2.webp",
-    "presentation": "original"
+    "presentation": "original",
+    "japanese": "四つ葉のクローバースライム"
   }
 ]

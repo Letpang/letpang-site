@@ -10,7 +10,8 @@ export default function SiteHeader() {
   const english = pathname === "/en" || pathname.startsWith("/en/");
   const japanese = pathname === "/ja" || pathname.startsWith("/ja/");
   const base = japanese ? "/ja" : english ? "/en" : "";
-  const switchPath = pathname.startsWith("/glossary") ? "/en/games/wakppop" : english ? (pathname.slice(3) || "/") : japanese ? pathname.replace(/^\/ja/, "/en") : `/en${pathname === "/" ? "" : pathname}`;
+  const untranslatedDetail = pathname.startsWith("/games/") && !["/games/wakppop", "/games/hanja-explorer", "/games/hanja-explorer/privacy"].includes(pathname);
+  const switchPath = untranslatedDetail ? "/en/#games" : pathname.startsWith("/glossary") ? "/en/games/wakppop" : english ? (pathname.slice(3) || "/") : japanese ? pathname.replace(/^\/ja/, "/en") : `/en${pathname === "/" ? "" : pathname}`;
   useEffect(() => { document.documentElement.lang = japanese ? "ja" : english ? "en" : "ko"; }, [english, japanese]);
   
   const navItems = [

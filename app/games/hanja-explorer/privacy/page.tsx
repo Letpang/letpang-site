@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 
 export const metadata = {
+  alternates: { canonical: "/games/hanja-explorer/privacy", languages: { ko: "/games/hanja-explorer/privacy", en: "/en/games/hanja-explorer/privacy" } },
   title: `Privacy Policy - ${SITE.games.hanja.title}`,
   description: `Privacy Policy for ${SITE.games.hanja.title} mobile application.`,
 };

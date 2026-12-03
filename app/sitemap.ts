@@ -2,6 +2,7 @@
 import type { MetadataRoute } from "next";
 import { glossaryEntries } from "@/lib/toy-glossary";
 import { wakppopPath, wakppopPaths } from "@/lib/wakppop";
+import toyArt from "@/lib/wakppop-toys.json";
 import { gamePagePath, gamePages } from "@/lib/gamePages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -10,13 +11,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: new Date("2026-12-03T00:00:00+09:00"),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: new Date(),
+      lastModified: new Date("2026-12-03T00:00:00+09:00"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -28,31 +29,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/games/wakppop`,
-      lastModified: new Date("2026-12-03T17:10:00+09:00"),
+      lastModified: new Date("2026-12-03T23:00:00+09:00"),
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/games/hanja-explorer/privacy`,
-      lastModified: new Date(),
+      lastModified: new Date("2026-12-03T00:00:00+09:00"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${baseUrl}/privacy`,
-      lastModified: new Date(),
+      lastModified: new Date("2026-12-03T00:00:00+09:00"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: new Date(),
+      lastModified: new Date("2026-12-03T00:00:00+09:00"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${baseUrl}/support`,
-      lastModified: new Date(),
+      lastModified: new Date("2026-12-03T00:00:00+09:00"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
@@ -67,12 +68,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const path = page.url.slice(baseUrl.length);
     if (path === wakppopPath) {
       const languages = Object.fromEntries(Object.entries(wakppopPaths).map(([language, route]) => [language, `${baseUrl}${route}`]));
-      return Object.values(languages).map(url => ({ ...page, url, alternates: { languages: { ...languages, "x-default": `${baseUrl}${wakppopPaths.en}` } } }));
+      return Object.values(languages).map(url => ({ ...page, url, images: toyArt.map(toy => `${baseUrl}${toy.image}`), alternates: { languages: { ...languages, "x-default": `${baseUrl}${wakppopPaths.en}` } } }));
     }
     const englishUrl = `${baseUrl}/en${path}`;
     if (["", "/about", "/support"].includes(path)) {
       const japaneseUrl = `${baseUrl}/ja${path}`;
-      const alternates = { languages: { ko: page.url, en: englishUrl, ja: japaneseUrl } };
+      const alternates = { languages: { ko: page.url, en: englishUrl, ja: japaneseUrl, "x-default": englishUrl } };
       return [page.url, englishUrl, japaneseUrl].map(url => ({ ...page, url, alternates }));
     }
     const alternates = { languages: { ko: page.url, en: englishUrl } };

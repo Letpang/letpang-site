@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { ClayIcon } from "@/components/StudioIcon";
-export const metadata = { title: "About the studio", alternates: { canonical: "/en/about", languages: { ko: "/about", en: "/en/about" } } };
+export const metadata = { title: "About the studio", alternates: { canonical: "/en/about", languages: { ko: "/about", en: "/en/about", ja: "/ja/about", "x-default": "/en/about" } } };
 export default function EnglishAbout() {
   return <div className="studio-subpage about-page">
     <header className="subpage-hero"><div><p className="eyebrow">A SMALL STUDIO / OUR STORY</p><h1>A place to learn,<br /><span>play, and take a break.</span></h1><p className="subpage-lead">Letpang is a studio making mobile games<br />and apps for the little moments in your day.</p><Link className="button button-dark" href="/en/#games">Meet our games<span className="button-arrow"><ArrowUpRight size={20} aria-hidden="true" /></span></Link></div><div className="about-hero-art"><Image src="/art/letpang-world-v1.webp" alt="The little play world of Letpang Studio" width={1536} height={1024} sizes="(max-width: 760px) 100vw, 550px" priority /></div></header>
