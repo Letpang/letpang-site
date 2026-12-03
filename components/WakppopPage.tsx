@@ -31,6 +31,12 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
 
   const screenshotGallery = <WakppopToyCatalog locale={locale} />;
 
+  const glossaryCard = <Link href="/glossary" className={styles.glossaryCard}>
+    <span className={styles.glossaryMark} aria-hidden="true">Aa<span>가나다</span></span>
+    <span className={styles.glossaryCopy}><span className={styles.glossaryEyebrow}>{en ? "THE TOY & ASMR DICTIONARY · 84 TERMS" : locale === "ja" ? "おもちゃ・ASMR辞典 · 84語" : "알수록 더 재미있는 · 84가지 용어"}</span><strong>{en ? "Squishy? Crunchy? Find out here." : locale === "ja" ? "スクイーズ？クランチ？用語を調べよう" : "말랑이? 크런치? 장난감·소리 용어사전"}</strong><span>{en ? "Explore textures, materials and ASMR words in our Korean glossary." : locale === "ja" ? "質感・素材・ASMRの言葉を韓国語の用語辞典で紹介します。" : "왁뿌볼부터 버터 슬라임, 뽀각뽀각한 소리까지. 궁금했던 말들을 쉽게 찾아보세요."}</span></span>
+    <span className={styles.glossaryCta}>{en ? "Open glossary" : locale === "ja" ? "辞典を見る" : "용어사전 둘러보기"}<ArrowIcon diagonal /></span>
+  </Link>;
+
   const sectionNav = <nav className={styles.sectionNav} aria-label={en ? "Page sections" : locale === "ja" ? "ページ内メニュー" : "페이지 안내"}><a href="#wax-gallery-title">{en ? "Toys" : locale === "ja" ? "おもちゃ" : "장난감"}</a><Link href="/glossary">{en ? "Toy glossary (KO)" : locale === "ja" ? "用語辞典（韓国語）" : "장난감·소리 사전"}</Link><a href="#community">{en ? "Stories & requests" : locale === "ja" ? "お知らせ・リクエスト" : "소식·장난감 요청"}</a></nav>;
 
   if (locale === "ja") return <div className={styles.page} lang="ja">
@@ -54,6 +60,7 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
       </figure>
     </section>
     <section className={styles.intro}><h2>パリッ、ぷにっ、トントン。</h2><p>ワックスボールの殻を割ったり、スライムを指で伸ばしたり。食べ物の形をしたキーキャップをタップして音を楽しめます。デザートを合体させるゲームや、ウサギのジャンプなど、8種類のミニゲームもあります。</p></section>
+    {glossaryCard}
     {sectionNav}
     {screenshotGallery}
     <section className={styles.intro}><div><h2>ワックスボールの遊び方</h2></div><div><p>パリッとした殻を割るワックスボールの遊びを、スマートフォンのタッチ操作とASMRの音で楽しめます。ワックスや工作の材料を用意する必要はありません。</p><ol><li>図鑑から好きなワックスボールを選びます。</li><li>画面上で回して形や色を眺め、押して殻を割ります。</li><li>設定で音量や振動を調整し、別のおもちゃも試してみましょう。</li></ol><h3>スクイーズ・スライム・キーキャップとの違い</h3><p>殻を割る音を楽しむならワックスボール、押して戻る動きを眺めるならスクイーズ。スライムは2本の指で伸ばし、キーキャップはタップして音を楽しめます。気分を変えたいときは、ビー玉集めやミニゲームにも挑戦できます。</p><p className={styles.caption}>実物のおもちゃではなく、アプリ内で遊ぶデジタルトイです。振動の対応状況は端末によって異なります。</p></div></section>
@@ -85,6 +92,7 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
 
     <section className={styles.intro} aria-labelledby="what-is-wakppop"><div><p className="eyebrow">HELLO, WAKPPOP</p><h2 id="what-is-wakppop">{en ? <>What is <br />Wakppop?</> : <>왁뿌팝은 <br />어떤 앱인가요?</>}</h2></div><div><p>{en ? "Wakppop is a mobile playground by Letpang Studio. Version 2.6.0 has 60 wax balls, 60 squishies, 60 slimes and 40 keycaps. You can also collect marbles and try eight mini-games." : "왁뿌팝(Wakppop)은 렛팡 스튜디오가 만든 모바일 놀이 앱입니다. 2.6.0에서는 왁뿌볼·말랑이·슬라임 각 60종과 키캡 40종을 만날 수 있어요. 구슬을 모으고 8가지 미니게임에도 도전해 보세요."}</p><dl className={styles.facts}><div><dt>{en ? "TOYS" : "장난감 놀이"}</dt><dd>{en ? "220 toys across 4 categories" : "4가지 카테고리 · 220종"}</dd></div><div><dt>{en ? "MINI-GAMES" : "한 판씩 골라요"}</dt><dd>{en ? "8 little adventures" : "8가지 미니게임"}</dd></div><div><dt>{en ? "PLATFORMS" : "만날 수 있어요"}</dt><dd>iOS + Android</dd></div></dl></div></section>
 
+    {glossaryCard}
     {sectionNav}
     {screenshotGallery}
     <section className={styles.intro} aria-labelledby="wax-guide-heading"><div><p className="eyebrow">WAX BALL ASMR</p><h2 id="wax-guide-heading">{en ? "How to play with wax balls" : "휴대전화로 즐기는 왁뿌볼 깨기"}</h2></div><div><p>{en ? "A wax ball toy is about the contrast between a crisp shell and a soft center. Wakppop turns that idea into a digital ASMR game: choose a toy on your phone, turn it around, and press its shell to enjoy the cracking sound. You do not need wax, craft supplies, or a physical toy." : "왁뿌볼은 겉의 바삭한 껍질과 안쪽의 말랑한 느낌을 함께 즐기는 장난감이에요. 왁뿌팝에서는 그 놀이를 휴대전화 화면과 ASMR 소리로 만날 수 있어요. 왁스나 만들기 재료를 준비하지 않고도, 장난감을 고르고 돌려 보며 껍질을 깨는 놀이를 즐겨요."}</p><ol><li>{en ? "Choose a wax ball from the toy collection." : "장난감 도감에서 마음에 드는 왁뿌볼을 골라요."}</li><li>{en ? "Rotate it to look at its shape and color, then press to crack the shell." : "화면에서 돌려 모양과 색을 살펴보고, 꾹 눌러 껍질을 깨보세요."}</li><li>{en ? "Adjust the sound and vibration in settings, or switch to another kind of toy." : "설정에서 소리와 진동을 조절하거나, 다른 장난감으로 놀이를 바꿔보세요."}</li></ol><h3>{en ? "Wax balls, squishies, slime, or keycaps?" : "왁뿌볼·말랑이·슬라임·키캡, 어떻게 다를까요?"}</h3><p>{en ? "Try wax balls for cracking sounds, squishies for pressing and spring-back movement, slime for two-finger stretching, and keycaps for rhythmic tapping. Pick the touch and sound you enjoy, then explore the marble collection and mini-games when you want a change of pace." : "바삭하게 깨는 소리가 좋다면 왁뿌볼, 눌렸다가 돌아오는 움직임이 좋다면 말랑이를 골라보세요. 슬라임은 두 손가락으로 늘리고 모으며, 키캡은 톡톡 누르는 소리를 즐겨요. 마음에 드는 촉감 놀이를 골라 즐기다가, 구슬 수집이나 미니게임으로 전환할 수도 있어요."}</p><p className={styles.caption}>{en ? "Wakppop is a digital toy app. The images and sounds represent in-app play, and vibration support varies by device." : "왁뿌팝은 디지털 장난감 앱이에요. 화면과 소리는 앱 안의 놀이를 표현하며, 진동 지원은 기기에 따라 달라요."}</p></div></section>
