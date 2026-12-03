@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/games/wakppop`,
-      lastModified: new Date("2026-12-03T23:00:00+09:00"),
+      lastModified: new Date("2026-12-04T00:00:00+09:00"),
       changeFrequency: "monthly",
       priority: 0.9,
     },
