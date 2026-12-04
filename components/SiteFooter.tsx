@@ -51,6 +51,13 @@ export default function SiteFooter() {
         {gameLinks.map(([name, href]) => <Link key={href} href={href}>{name}</Link>)}
       </nav>}
 
+      <nav className="footer-services" aria-label={ja ? "レットパンのその他のサービス" : en ? "Other Letpang services" : "렛팡의 다른 서비스"}>
+        <span>{ja ? "その他のサービス" : en ? "OTHER SERVICES" : "렛팡의 다른 서비스"}</span>
+        <a href="https://tools.letpang.com" target="_blank" rel="noopener noreferrer">
+          {ja ? "Letpang Docs · HWPX文書変換" : en ? "Letpang Docs · HWPX Converter" : "렛팡독스 · HWPX 문서 변환기"}
+        </a>
+      </nav>
+
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</span>
       </div>
