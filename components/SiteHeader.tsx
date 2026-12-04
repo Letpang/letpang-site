@@ -19,11 +19,10 @@ export default function SiteHeader() {
   const navItems = [
     { href: `${base}/#games`, label: japanese ? "ゲーム" : english ? "Games" : "게임" },
     { href: `${base}/about`, label: japanese ? "紹介" : english ? "About" : "소개" },
-    { href: `${base}/support`, label: japanese ? "サポート" : english ? "Support" : "고객지원" },
   ];
 
   const externalItems = [
-    { href: waxballSitePath(locale), label: japanese ? "ワックスボール・用語辞典" : english ? "Waxball · Glossary" : "왁뿌 · 용어사전", className: "nav-external nav-waxball" },
+    { href: waxballSitePath(locale), label: japanese ? "スクイーズ・スライム図鑑" : english ? "Squishy & Slime Guide" : "말랑이·슬라임 사전", className: "nav-external nav-waxball" },
     { href: "https://tools.letpang.com", label: "Letpang Docs", className: "nav-external" },
   ];
 

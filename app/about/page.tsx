@@ -1,3 +1,4 @@
+import StudioSupport from "@/components/StudioSupport";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -21,7 +22,7 @@ export default function AboutPage() {
         <article><ClayIcon kind="heart" /><h3>다시 찾고 싶은 순간</h3><p>색과 소리, 손끝의 반응까지 살피며 잠깐의 플레이가 기분 좋은 시간이 되도록 고민합니다.</p></article>
       </div></section>
 
-      <section className="about-invitation"><div><p className="eyebrow">KEEP IN TOUCH</p><h2>다음 이야기도 함께해요.</h2><p>게임에 대한 의견은 고객지원으로,<br />함께 만들고 싶은 이야기는 협업 메일로 들려주세요.</p></div><div><Link className="button button-dark" href="/support">고객지원<span className="button-arrow"><ArrowUpRight size={20} aria-hidden="true" /></span></Link><a className="text-link" href="mailto:biz@letpang.com">협업 제안하기<ArrowUpRight size={17} aria-hidden="true" /></a></div></section>
+      <StudioSupport locale="ko"/>
       <Link href="/" className="text-link"><ArrowLeft size={16} aria-hidden="true" />홈으로 돌아가기</Link>
     </div>
   );
