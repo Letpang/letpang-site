@@ -1,0 +1,186 @@
+"use client";
+
+import { createClient, type Session } from "@supabase/supabase-js";
+import { useCallback, useEffect, useRef, useState } from "react";
+import styles from "./requests.module.css";
+
+const categories = { wax: "왁뿌볼", squishy: "말랑이", slime: "슬라임", keycap: "키캡" };
+const timestamp = new Intl.DateTimeFormat("ko-KR", {
+  dateStyle: "medium",
+  timeStyle: "short",
+  timeZone: "Asia/Seoul",
+});
+
+type Request = {
+  id: string;
+  category: keyof typeof categories;
+  title: string;
+  description: string;
+  created_at: string;
+};
+type Queue = { total: number; requests: Request[] };
+type Decision = "open" | "hidden";
+
+function connect() {
+  return createClient(
+    "https://cjixncqzlcuaknjqxmyf.supabase.co",
+    "sb_publishable_938GjGFG2QckwcQkgVteiQ_iUhMF-uH",
+    { auth: { flowType: "pkce", storageKey: "wakppop.moderator.auth.v1" } },
+  );
+}
+
+export default function RequestQueue() {
+  const client = useRef<ReturnType<typeof connect> | null>(null);
+  const refreshController = useRef<AbortController | null>(null);
+  const busyAction = useRef(false);
+  const [session, setSession] = useState<Session | null | undefined>(undefined);
+  const [queue, setQueue] = useState<{ owner: string; data: Queue }>();
+  const [notice, setNotice] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [selected, setSelected] = useState<string>();
+  const [denied, setDenied] = useState(false);
+
+  useEffect(() => {
+    const instance = client.current ??= connect();
+    const { data } = instance.auth.onAuthStateChange((event, next) => {
+      if (event === "SIGNED_OUT") {
+        refreshController.current?.abort();
+        setQueue(undefined);
+        setSelected(undefined);
+        setDenied(false);
+        setNotice("");
+      }
+      setSession(next);
+    });
+    return () => {
+      data.subscription.unsubscribe();
+      refreshController.current?.abort();
+    };
+  }, []);
+
+  const load = useCallback(async (owner: string) => {
+    refreshController.current?.abort();
+    const controller = new AbortController();
+    refreshController.current = controller;
+    setLoading(true);
+    setDenied(false);
+    const { data, error } = await client.current!.rpc("toy_request_moderation_queue")
+      .abortSignal(controller.signal);
+    if (controller.signal.aborted) return;
+    setLoading(false);
+    if (error) {
+      if (error.code === "42501") {
+        setQueue(undefined);
+        setDenied(true);
+      } else {
+        setNotice("요청을 불러오지 못했어요. 다시 시도해 주세요.");
+      }
+      return;
+    }
+    setQueue({ owner, data: data as Queue });
+  }, []);
+
+  const owner = session?.user.id;
+  useEffect(() => {
+    if (owner) void load(owner);
+  }, [owner, load]);
+
+  async function login() {
+    setNotice("");
+    const { error } = await client.current!.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin + window.location.pathname,
+        queryParams: { prompt: "select_account" },
+      },
+    });
+    if (error) setNotice("Google 로그인을 시작하지 못했어요. 다시 눌러 주세요.");
+  }
+
+  async function logout() {
+    const { error } = await client.current!.auth.signOut({ scope: "local" });
+    if (error) setNotice("로그아웃하지 못했어요. 잠시 후 다시 시도해 주세요.");
+  }
+
+  async function moderate(id: string, status: Decision) {
+    if (!owner || busyAction.current) return;
+    busyAction.current = true;
+    setSelected(id);
+    setNotice("");
+    try {
+      const { data, error } = await client.current!.rpc("toy_request_moderate", {
+        p_id: id,
+        p_status: status,
+      });
+      if (error) {
+        setNotice(error.code === "42501" ? "이 계정에는 승인 권한이 없어요." : "저장하지 못했어요. 다시 시도해 주세요.");
+        if (error.code === "42501") await load(owner);
+        return;
+      }
+      setQueue(previous => previous?.owner === owner ? {
+        owner,
+        data: {
+          total: Math.max(0, previous.data.total - 1),
+          requests: previous.data.requests.filter(request => request.id !== id),
+        },
+      } : previous);
+      setNotice(!data ? "이미 처리된 요청이에요." : status === "open"
+        ? "공개했어요. 앱의 인기 요청에서 하트를 누를 수 있어요."
+        : "요청을 숨겼어요.");
+      await load(owner);
+    } finally {
+      busyAction.current = false;
+      setSelected(undefined);
+    }
+  }
+
+  const list = queue?.owner === owner ? queue?.data : undefined;
+
+  return (
+    <main className={styles.shell}>
+      <header className={styles.header}>
+        <div>
+          <p className={styles.brand}>왁뿌팝</p>
+          <h1>장난감 요청 관리</h1>
+        </div>
+        {session && <button className={styles.secondary} type="button" disabled={!!selected} onClick={() => void logout()}>로그아웃</button>}
+      </header>
+      <p className={styles.notice} role="status">{notice}</p>
+      {session === undefined ? <section className={styles.card}>접속을 확인하고 있어요.</section> : !session ? (
+        <section className={styles.card}>
+          <h2>운영자 로그인</h2>
+          <p>승인 권한을 받은 Google 계정으로 로그인해 주세요.</p>
+          <button className={styles.primary} type="button" onClick={() => void login()}>Google로 로그인</button>
+        </section>
+      ) : denied ? (
+        <section className={styles.card}>
+          <h2>승인 권한이 없는 계정이에요</h2>
+          <p>운영 권한을 받은 Google 계정으로 다시 로그인해 주세요.</p>
+          <button className={styles.secondary} type="button" onClick={() => void logout()}>다른 계정으로 로그인</button>
+        </section>
+      ) : (
+        <section aria-labelledby="queue-heading" aria-busy={loading}>
+          <div className={styles.queueBar}>
+            <h2 id="queue-heading">확인 대기{list ? <span className={styles.count}>{list.total}건</span> : null}</h2>
+            <button className={styles.secondary} type="button" disabled={loading || !!selected} onClick={() => owner && void load(owner)}>새로고침</button>
+          </div>
+          {!list ? <p className={styles.empty}>{loading ? "요청을 불러오는 중이에요." : "대기 목록을 새로고침해 주세요."}</p>
+            : list.requests.length === 0 ? <p className={styles.empty}>확인할 요청이 없어요.</p>
+            : <ul className={styles.list}>{list.requests.map(request => (
+              <li className={styles.card} key={request.id}>
+                <div className={styles.meta}><span>{categories[request.category]}</span><time dateTime={request.created_at}>{timestamp.format(new Date(request.created_at))}</time></div>
+                <h3>{request.title}</h3>
+                {request.description && <p className={styles.description}>{request.description}</p>}
+                <div className={styles.actions}>
+                  <button className={styles.secondary} type="button" disabled={!!selected} onClick={() => void moderate(request.id, "hidden")}>숨기기</button>
+                  <button className={styles.primary} type="button" disabled={!!selected} onClick={() => void moderate(request.id, "open")}>
+                    {selected === request.id ? "처리 중…" : "공개 승인"}
+                  </button>
+                </div>
+              </li>
+            ))}</ul>}
+        </section>
+      )}
+    </main>
+  );
+}
