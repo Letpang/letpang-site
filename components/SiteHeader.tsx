@@ -22,7 +22,7 @@ export default function SiteHeader() {
   ];
 
   const externalItems = [
-    { href: waxballSitePath(locale), label: japanese ? "スクイーズ・スライム図鑑" : english ? "Squishy & Slime Guide" : "말랑이·슬라임 사전", className: "nav-external nav-waxball" },
+    { href: waxballSitePath(locale), label: japanese ? "ワックスボール・スクイーズ・スライム" : english ? "Wax Balls · Squishies · Slime" : "왁뿌볼 · 말랑이 · 슬라임", className: "nav-external nav-waxball" },
     { href: "https://tools.letpang.com", label: "Letpang Docs", className: "nav-external" },
   ];
 
