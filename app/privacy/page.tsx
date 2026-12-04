@@ -15,6 +15,7 @@ export default function PrivacyPage() {
 
       <div className="content-card">
         <h2>Overview</h2>
+        <p><Link href="/games/wakppop/delete-account">왁뿌팝 계정 삭제 · Wakppop account deletion</Link></p>
         <p>
           <span className="lang-tag">EN</span>
           Letpang Studio (&quot;we&quot;) respects your privacy. This policy explains how we handle information when you use our website and mobile games/apps.
