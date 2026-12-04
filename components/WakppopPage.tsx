@@ -1,3 +1,4 @@
+import WakppopNewsTeaser from "./WakppopNewsTeaser";
 import Image from "next/image";
 import Link from "next/link";
 import { FaApple, FaGooglePlay } from "react-icons/fa6";
@@ -32,14 +33,6 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
     <span className={styles.glossaryCta}>{en ? "Open glossary" : locale === "ja" ? "辞典を見る" : "용어사전 둘러보기"}<ArrowIcon diagonal /></span>
   </Link>;
 
-  const iosRelease = <p>{en ? "iOS · Android 2.6.10 · December 4, 2026. Refreshed collections and storage, an expandable game ranking list, easier collection scrolling and access to draw buttons, and a smaller app size." : locale === "ja" ? "iOS · Android 2.6.10 · 2026年12月4日。コレクションと収納、折りたたみ式ゲーム順位一覧、コレクションのスクロールと抽選ボタンへのアクセスを改善し、アプリ容量も最適化しました。" : "iOS · Android 2.6.10 · 2026년 12월 4일. 수집·보관함을 정리하고, 접고 펼치는 게임 순위 목록과 컬렉션 스크롤·뽑기 버튼 접근을 개선했어요. 앱 용량도 최적화했어요."}</p>;
-
-  const releaseNote = <aside className={styles.purchaseNote} aria-label={en ? "Latest app updates" : locale === "ja" ? "最新アップデート" : "최신 앱 업데이트"}>
-    <h3>{en ? "Latest updates" : locale === "ja" ? "最新アップデート" : "최신 업데이트"}</h3>
-    {iosRelease}
-    <a href={game.playStoreUrl} className="text-link" target="_blank" rel="noopener noreferrer">{en ? "View update on Google Play" : locale === "ja" ? "Google Playで更新を確認" : "Google Play에서 업데이트 확인"}<ArrowIcon diagonal /></a>
-  </aside>;
-
   const sectionNav = <nav className={styles.sectionNav} aria-label={en ? "Page sections" : locale === "ja" ? "ページ内メニュー" : "페이지 안내"}><a href="#wax-gallery-title">{en ? "Toys" : locale === "ja" ? "おもちゃ" : "장난감"}</a><Link href="/glossary">{en ? "Toy glossary (KO)" : locale === "ja" ? "用語辞典（韓国語）" : "장난감·소리 사전"}</Link><a href="#community">{en ? "Stories & requests" : locale === "ja" ? "お知らせ・リクエスト" : "소식·장난감 요청"}</a></nav>;
 
   if (locale === "ja") return <div className={styles.page} lang="ja">
@@ -64,7 +57,7 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
       </figure>
     </section>
     <section className={styles.intro}><h2>パリッ、ぷにっ、トントン。</h2><p>ワックスボールの殻を割ったり、スライムを指で伸ばしたり。食べ物の形をしたキーキャップをタップして音を楽しめます。デザートを合体させるゲームや、ウサギのジャンプなど、さまざまなミニゲームもあります。</p></section>
-    {releaseNote}
+    <WakppopNewsTeaser locale={locale} />
     {glossaryCard}
     {sectionNav}
     {screenshotGallery}
@@ -97,7 +90,7 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
 
     <section className={styles.intro} aria-labelledby="what-is-wakppop"><div><p className="eyebrow">HELLO, WAKPPOP</p><h2 id="what-is-wakppop">{en ? <>What is <br />Wakppop?</> : <>왁뿌팝은 <br />어떤 앱인가요?</>}</h2></div><div><p>{en ? "Wakppop is a mobile ASMR playground by Letpang Studio. Choose a toy, enjoy its touch and sound, then try a mini-game." : "왁뿌팝은 렛팡 스튜디오의 모바일 ASMR 놀이터예요. 마음에 드는 장난감을 만지고 소리를 즐기다가, 미니게임으로 기분을 바꿔보세요."}</p><dl className={styles.facts}><div><dt>{en ? "TOYS" : "장난감 놀이"}</dt><dd>{en ? "220 toys across 4 categories" : "4가지 카테고리 · 220종"}</dd></div><div><dt>{en ? "MINI-GAMES" : "한 판씩 골라요"}</dt><dd>{en ? "10 mini-games on Android" : "Android 미니게임 10종"}</dd></div><div><dt>{en ? "PLATFORMS" : "만날 수 있어요"}</dt><dd>iOS + Android</dd></div></dl></div></section>
 
-    {releaseNote}
+    <WakppopNewsTeaser locale={locale} />
     {glossaryCard}
     {sectionNav}
     {screenshotGallery}

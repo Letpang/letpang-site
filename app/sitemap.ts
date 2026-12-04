@@ -1,3 +1,4 @@
+import { newsPath, wakppopNews } from "@/lib/wakppop-news";
 // app/sitemap.ts
 import type { MetadataRoute } from "next";
 import { glossaryEntries } from "@/lib/toy-glossary";
@@ -78,5 +79,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
     const alternates = { languages: { ko: page.url, en: englishUrl } };
     return [{ ...page, alternates }, { ...page, url: englishUrl, alternates }];
-  }), ...koreanOnly, ...["/glossary", ...glossaryEntries.map(entry => `/glossary/${entry.id}`)].map(path => ({ url: `${baseUrl}${path}`, lastModified: new Date("2026-12-03T22:00:00+09:00"), changeFrequency: "monthly" as const, priority: path === "/glossary" ? 0.8 : 0.6 }))];
+  }), ...koreanOnly, ...(["ko", "en", "ja"] as const).flatMap(locale => [undefined, ...wakppopNews].map(post => ({ url: `${baseUrl}${newsPath(locale)}${post ? `/${post.slug}` : ""}`, lastModified: new Date("2026-12-04T12:00:00+09:00"), changeFrequency: "weekly" as const, priority: post ? 0.7 : 0.8, alternates: { languages: Object.fromEntries((["ko", "en", "ja"] as const).map(l => [l, `${baseUrl}${newsPath(l)}${post ? `/${post.slug}` : ""}`])) } }))), ...["/glossary", ...glossaryEntries.map(entry => `/glossary/${entry.id}`)].map(path => ({ url: `${baseUrl}${path}`, lastModified: new Date("2026-12-03T22:00:00+09:00"), changeFrequency: "monthly" as const, priority: path === "/glossary" ? 0.8 : 0.6 }))];
 }

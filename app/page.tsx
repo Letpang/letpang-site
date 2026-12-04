@@ -1,3 +1,4 @@
+import WakppopNewsTeaser from "@/components/WakppopNewsTeaser";
 import DasiUriFeature from "@/components/DasiUriFeature";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,6 +35,7 @@ export default function HomePage() {
           <figcaption><span className="status-dot" /> LITTLE WORLDS, ONE HAPPY PLACE.</figcaption>
         </figure>
       </section>
+      <WakppopNewsTeaser locale="ko" />
       <DasiUriFeature />
       <div className="studio-strip" aria-label="렛팡이 만드는 즐거움">
         <div className="strip-item"><ClayIcon kind="book" /><div><span>LEARN A LITTLE</span><p>조금씩 배우고</p></div></div>
