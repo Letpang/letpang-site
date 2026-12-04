@@ -1,3 +1,4 @@
+import {waxballSitePath} from "@/lib/waxball-site";
 import WakppopNewsTeaser from "./WakppopNewsTeaser";
 import Image from "next/image";
 import Link from "next/link";
@@ -27,13 +28,13 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
 
   const screenshotGallery = <WakppopToyCatalog locale={locale} />;
 
-  const glossaryCard = <Link href="/glossary" className={styles.glossaryCard}>
+  const glossaryCard = <Link href={waxballSitePath(locale,"/glossary")} className={styles.glossaryCard}>
     <span className={styles.glossaryMark} aria-hidden="true">Aa<span>{locale === "ja" ? "あいう" : en ? "ABC" : "가나다"}</span></span>
-    <span className={styles.glossaryCopy}><span className={styles.glossaryEyebrow}>{en ? "THE TOY & ASMR DICTIONARY · 84 TERMS" : locale === "ja" ? "おもちゃ・ASMR辞典 · 84語" : "알수록 더 재미있는 · 84가지 용어"}</span><strong>{en ? "Squishy? Crunchy? Find out here." : locale === "ja" ? "スクイーズ？クランチ？用語を調べよう" : "말랑이? 크런치? 장난감·소리 용어사전"}</strong><span>{en ? "Explore textures, materials and ASMR words in our Korean glossary." : locale === "ja" ? "質感・素材・ASMRの言葉を韓国語の用語辞典で紹介します。" : "왁뿌볼부터 버터 슬라임, 뽀각뽀각한 소리까지. 궁금했던 말들을 쉽게 찾아보세요."}</span></span>
+    <span className={styles.glossaryCopy}><span className={styles.glossaryEyebrow}>{en ? "THE TOY & ASMR DICTIONARY · 85 TERMS" : locale === "ja" ? "おもちゃ・ASMR辞典 · 85語" : "알수록 더 재미있는 · 85가지 용어"}</span><strong>{en ? "Squishy? Crunchy? Find out here." : locale === "ja" ? "スクイーズ？クランチ？用語を調べよう" : "말랑이? 크런치? 장난감·소리 용어사전"}</strong><span>{en ? "Explore textures, materials and ASMR words in our English glossary." : locale === "ja" ? "質感・素材・ASMRの言葉を日本語の用語辞典で紹介します。" : "왁뿌볼부터 버터 슬라임, 뽀각뽀각한 소리까지. 궁금했던 말들을 쉽게 찾아보세요."}</span></span>
     <span className={styles.glossaryCta}>{en ? "Open glossary" : locale === "ja" ? "辞典を見る" : "용어사전 둘러보기"}<ArrowIcon diagonal /></span>
   </Link>;
 
-  const sectionNav = <nav className={styles.sectionNav} aria-label={en ? "Page sections" : locale === "ja" ? "ページ内メニュー" : "페이지 안내"}><a href="#wax-gallery-title">{en ? "Toys" : locale === "ja" ? "おもちゃ" : "장난감"}</a><Link href="/glossary">{en ? "Toy glossary (KO)" : locale === "ja" ? "用語辞典（韓国語）" : "장난감·소리 사전"}</Link><a href="#community">{en ? "Stories & requests" : locale === "ja" ? "お知らせ・リクエスト" : "소식·장난감 요청"}</a></nav>;
+  const sectionNav = <nav className={styles.sectionNav} aria-label={en ? "Page sections" : locale === "ja" ? "ページ内メニュー" : "페이지 안내"}><a href="#wax-gallery-title">{en ? "Toys" : locale === "ja" ? "おもちゃ" : "장난감"}</a><Link href={waxballSitePath(locale,"/glossary")}>{en ? "Toy glossary" : locale === "ja" ? "用語辞典" : "장난감·소리 사전"}</Link><a href="#community">{en ? "Stories & requests" : locale === "ja" ? "お知らせ・リクエスト" : "소식·장난감 요청"}</a></nav>;
 
   if (locale === "ja") return <div className={styles.page} lang="ja">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(wakppopStructuredData(locale)).replace(/</g, "\\u003c") }} />

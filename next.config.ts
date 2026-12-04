@@ -1,9 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // @ts-ignore - Ignore TS error for undocumented turbopack option
   turbopack: {
     root: process.cwd(),
+  },
+  async redirects() {
+    return [
+      { source: "/glossary/:path*", destination: "https://waxball.letpang.com/glossary/:path*", permanent: true },
+      { source: "/games/wakppop/news/:path*", destination: "https://waxball.letpang.com/news/:path*", permanent: true },
+      { source: "/en/games/wakppop/news/:path*", destination: "https://waxball.letpang.com/en/news/:path*", permanent: true },
+      { source: "/ja/games/wakppop/news/:path*", destination: "https://waxball.letpang.com/ja/news/:path*", permanent: true },
+    ];
   },
   images: {
     remotePatterns: [
