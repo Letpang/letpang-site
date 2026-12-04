@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const playUrl = "https://play.google.com/store/apps/details?id=com.letpang.dasiuri";
 
@@ -19,7 +20,7 @@ export default function DasiUriFeature({ locale = "ko" }: { locale?: "ko" | "en"
           <a className="button button-dark" href={`https://apps.apple.com/${english ? "us" : "kr"}/app/id6834628794`}>{english ? "Download on the App Store" : "App Store에서 받기"}</a>
           <a className="button button-dark" href={playUrl}>{english ? "Get it on Google Play" : "Google Play에서 받기"}</a>
           <a className="button dasi-web-button" href="/dasi-uri/index.html">{english ? "Play on the web" : "웹에서 바로 하기"}</a>
-          {!english && <a className="text-link" href="/games/dasi-uri">자세히 보기 ↗</a>}
+          {!english && <Link className="text-link" href="/games/dasi-uri">자세히 보기 ↗</Link>}
         </div>
       </div>
       <div className="dasi-scene" aria-hidden="true">
