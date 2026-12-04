@@ -1,6 +1,7 @@
 // components/SiteHeader.tsx
 "use client";
 import Link from "next/link";
+import {waxballSitePath} from "@/lib/waxball-site";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
@@ -14,9 +15,11 @@ export default function SiteHeader() {
   const switchPath = untranslatedDetail ? "/en/#games" : pathname.startsWith("/glossary") ? "/en/games/wakppop" : english ? (pathname.slice(3) || "/") : japanese ? pathname.replace(/^\/ja/, "/en") : `/en${pathname === "/" ? "" : pathname}`;
   useEffect(() => { document.documentElement.lang = japanese ? "ja" : english ? "en" : "ko"; }, [english, japanese]);
   
+  const locale = japanese ? "ja" : english ? "en" : "ko";
   const navItems = [
     { href: `${base}/#games`, label: japanese ? "ゲーム" : english ? "Games" : "게임" },
-    { href: "/glossary", label: japanese ? "用語辞典 (KO)" : english ? "Glossary (KO)" : "용어사전" },
+    { href: waxballSitePath(locale), label: japanese ? "ワックスボール" : english ? "Waxball" : "왁뿌" },
+    { href: waxballSitePath(locale,"/glossary"), label: japanese ? "用語辞典" : english ? "Glossary" : "용어사전" },
     { href: `${base}/about`, label: japanese ? "紹介" : english ? "About" : "소개" },
     { href: `${base}/support`, label: japanese ? "サポート" : english ? "Support" : "고객지원" },
   ];

@@ -1,4 +1,3 @@
-import WakppopNewsTeaser from "@/components/WakppopNewsTeaser";
 import Image from "next/image";
 import Link from "next/link";
 import { englishGames } from "@/lib/english-games";
@@ -29,7 +28,6 @@ export default function JapaneseHome() {
       </div>
       <figure className="hero-world"><Image src="/art/letpang-home-garden-v4.webp" alt="ソウルをイメージした庭に集まるレットパンのキャラクター" width={1536} height={1024} sizes="(max-width: 760px) 100vw, 60vw" priority /></figure>
     </section>
-      <WakppopNewsTeaser locale="ja" />
     <section className="studio-story">
       <div className="story-intro"><Image src="/icons/dasi-uri.png" alt="" width={72} height={72} /><h2>虹の橋：また会おう</h2><p>ペットロス・ペット追悼アプリ</p><p>大切なペットをしのび、写真から水彩画を作ったり、手紙を残したりできる場所です。</p><a className="text-link" href="https://play.google.com/store/apps/details?id=com.letpang.dasiuri&hl=ja">Google Play</a> <Link href="/dasi-uri/index.html" className="text-link">ウェブ版を開く（韓国語）</Link></div>
     </section>
