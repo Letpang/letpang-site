@@ -18,14 +18,13 @@ export default function SiteHeader() {
   const locale = japanese ? "ja" : english ? "en" : "ko";
   const navItems = [
     { href: `${base}/#games`, label: japanese ? "ゲーム" : english ? "Games" : "게임" },
-    { href: waxballSitePath(locale), label: japanese ? "ワックスボール" : english ? "Waxball" : "왁뿌" },
-    { href: waxballSitePath(locale,"/glossary"), label: japanese ? "用語辞典" : english ? "Glossary" : "용어사전" },
     { href: `${base}/about`, label: japanese ? "紹介" : english ? "About" : "소개" },
     { href: `${base}/support`, label: japanese ? "サポート" : english ? "Support" : "고객지원" },
   ];
 
   const externalItems = [
-    { href: "https://tools.letpang.com", label: "Letpang Docs" },
+    { href: waxballSitePath(locale), label: japanese ? "ワックスボール・用語辞典" : english ? "Waxball · Glossary" : "왁뿌 · 용어사전", className: "nav-external nav-waxball" },
+    { href: "https://tools.letpang.com", label: "Letpang Docs", className: "nav-external" },
   ];
 
   return (
@@ -52,7 +51,7 @@ export default function SiteHeader() {
             href={item.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="nav-external"
+            className={item.className}
           >
             {item.label}
           </a>

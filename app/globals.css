@@ -609,3 +609,5 @@ h1,h2,h3,h4,p { margin-top: 0; }
   .navLinks a{font-size:12px;padding:7px 9px;white-space:nowrap}
   .navLinks .nav-external{margin-left:0;padding-inline:12px}
 }
+
+.navLinks .nav-waxball{border:2px solid #8a64bb;background:#f1e9fb;color:#65438e;font-weight:750;padding:8px 19px;box-shadow:0 3px 10px #7851990d}.navLinks .nav-waxball:hover{background:#e8d9f8;border-color:#7350a1;color:#513079}@media(max-width:600px){.navLinks .nav-waxball{padding:7px 12px}}
