@@ -3,7 +3,7 @@
 import Link from "next/link";
 import {waxballSitePath} from "@/lib/waxball-site";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 export default function SiteHeader() {
@@ -11,8 +11,18 @@ export default function SiteHeader() {
   const english = pathname === "/en" || pathname.startsWith("/en/");
   const japanese = pathname === "/ja" || pathname.startsWith("/ja/");
   const base = japanese ? "/ja" : english ? "/en" : "";
-  const untranslatedDetail = pathname.startsWith("/games/") && !["/games/wakppop", "/games/hanja-explorer", "/games/hanja-explorer/privacy"].includes(pathname);
-  const switchPath = untranslatedDetail ? "/en/#games" : pathname.startsWith("/glossary") ? "/en/games/wakppop" : english ? (pathname.slice(3) || "/") : japanese ? pathname.replace(/^\/ja/, "/en") : `/en${pathname === "/" ? "" : pathname}`;
+  const router = useRouter();
+  const pagePath = pathname.replace(/^\/(en|ja)(?=\/|$)/, "") || "/";
+  const languages = [
+    { code: "ko", label: "한국어" },
+    { code: "en", label: "English" },
+    { code: "ja", label: "日本語" },
+  ];
+  const hasTranslation = (code: string) => {
+    if (code === "ko") return true;
+    if (["/", "/about", "/support", "/games/wakppop"].includes(pagePath)) return true;
+    return code === "en" && ["/privacy", "/terms", "/games/hanja-explorer", "/games/hanja-explorer/privacy"].includes(pagePath);
+  };
   useEffect(() => { document.documentElement.lang = japanese ? "ja" : english ? "en" : "ko"; }, [english, japanese]);
   
   const locale = japanese ? "ja" : english ? "en" : "ko";
@@ -54,8 +64,24 @@ export default function SiteHeader() {
             {item.label}
           </a>
         ))}
-        <Link href={switchPath} className="language-switch" lang={english ? "ko" : "en"} aria-label={english ? "한국어로 보기" : "View in English"}>{english ? "KO" : "EN"}</Link>
-        <Link href={japanese ? pathname.slice(3) || "/" : pathname.includes("/games/wakppop") ? "/ja/games/wakppop" : "/ja"} className="language-switch" lang={japanese ? "ko" : "ja"} aria-label={japanese ? "한국어로 보기" : "日本語で見る"}>{japanese ? "KO" : "JP"}</Link>
+        <label className="language-picker">
+          <span aria-hidden="true">🌐</span>
+          <select
+            aria-label={japanese ? "言語を選択" : english ? "Select language" : "언어 선택"}
+            value={locale}
+            onChange={(event) => {
+              const prefix = event.target.value === "ko" ? "" : `/${event.target.value}`;
+              const target = `${prefix}${pagePath === "/" ? "" : pagePath}` || "/";
+              router.push(`${target}${window.location.search}${window.location.hash}`, { scroll: false });
+            }}
+          >
+            {languages.map(({ code, label }) => (
+              <option key={code} value={code} lang={code} disabled={!hasTranslation(code)}>
+                {label}{!hasTranslation(code) ? (japanese ? "（翻訳準備中）" : english ? " (coming soon)" : " (번역 준비 중)") : ""}
+              </option>
+            ))}
+          </select>
+        </label>
       </nav>
     </div>
   );
