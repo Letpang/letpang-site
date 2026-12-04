@@ -32,9 +32,11 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
     <span className={styles.glossaryCta}>{en ? "Open glossary" : locale === "ja" ? "辞典を見る" : "용어사전 둘러보기"}<ArrowIcon diagonal /></span>
   </Link>;
 
-  const releaseNote = <aside className={styles.purchaseNote} aria-label={en ? "Latest Android update" : locale === "ja" ? "Androidの最新アップデート" : "Android 최신 업데이트"}>
-    <h3>{en ? "New on Google Play · 2.6.9" : locale === "ja" ? "Google Play 最新版 · 2.6.9" : "Google Play 최신 버전 · 2.6.9"}</h3>
-    <p>{en ? "Released December 4, 2026. Refreshed wax ball, squishy and keycap collections and toy storage; improved toy textures and sounds, mini-game controls and screens, and pass reward viewing. The Android edition includes 10 mini-games, including Pixel Drop and Color Sort." : locale === "ja" ? "2026年12月4日更新。ワックスボール・スクイーズ・キーキャップのコレクションとおもちゃ収納を整理。質感と音、ミニゲームの操作・画面、パス報酬の確認を改善しました。Android版はピクセルドロップとカラーソートを含む10種類のミニゲームに対応しています。" : "2026년 12월 4일 업데이트. 왁뿌볼·말랑이·키캡 수집과 장난감 보관함을 정리했어요. 장난감 촉감과 소리, 미니게임 조작·화면, 패스 보상 확인도 개선했어요. Android에서는 픽셀 드롭·컬러 소트를 포함한 미니게임 10종을 즐길 수 있어요."}</p>
+  const iosRelease = <p>{en ? "iOS · Android 2.6.10 · December 4, 2026. Refreshed collections and storage, an expandable game ranking list, easier collection scrolling and access to draw buttons, and a smaller app size." : locale === "ja" ? "iOS · Android 2.6.10 · 2026年12月4日。コレクションと収納、折りたたみ式ゲーム順位一覧、コレクションのスクロールと抽選ボタンへのアクセスを改善し、アプリ容量も最適化しました。" : "iOS · Android 2.6.10 · 2026년 12월 4일. 수집·보관함을 정리하고, 접고 펼치는 게임 순위 목록과 컬렉션 스크롤·뽑기 버튼 접근을 개선했어요. 앱 용량도 최적화했어요."}</p>;
+
+  const releaseNote = <aside className={styles.purchaseNote} aria-label={en ? "Latest app updates" : locale === "ja" ? "最新アップデート" : "최신 앱 업데이트"}>
+    <h3>{en ? "Latest updates" : locale === "ja" ? "最新アップデート" : "최신 업데이트"}</h3>
+    {iosRelease}
     <a href={game.playStoreUrl} className="text-link" target="_blank" rel="noopener noreferrer">{en ? "View update on Google Play" : locale === "ja" ? "Google Playで更新を確認" : "Google Play에서 업데이트 확인"}<ArrowIcon diagonal /></a>
   </aside>;
 
@@ -45,7 +47,7 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
     <nav className={styles.breadcrumb} aria-label="パンくずリスト"><Link href="/ja">Letpang Studio</Link><span aria-hidden="true">/</span><span>{wakppopNames.ja}</span></nav>
     <section className={styles.hero}>
       <div className={styles.heroCopy}>
-        <p className="eyebrow"><span className="status-dot" />Google Play · 2.6.9 · 2026.12.04</p>
+        <p className="eyebrow"><span className="status-dot" />iOS 2.6.10 · Android 2.6.10</p>
         <div className={styles.appIdentity}><Image src={game.iconUrl} alt="" width={52} height={52} priority /><p>ワップポップ<span>BY LETPANG STUDIO</span></p></div>
         <h1>スクイーズゲーム、<br /><span>ワップポップ</span></h1>
         <p className={styles.lead}>{wakppopDescriptions.ja}</p>
@@ -79,7 +81,7 @@ export default function WakppopPage({ locale }: { locale: WakppopLocale }) {
 
     <section className={styles.hero} aria-labelledby="wakppop-title">
       <div className={styles.heroCopy}>
-        <p className="eyebrow"><span className="status-dot" /> {en ? "GOOGLE PLAY · 2.6.9 · DEC 4, 2026" : "Google Play · 2.6.9 · 2026.12.04"}</p>
+        <p className="eyebrow"><span className="status-dot" /> {en ? "iOS 2.6.10 · ANDROID 2.6.10" : "iOS 2.6.10 · Android 2.6.10"}</p>
         <div className={styles.appIdentity}><Image src={game.iconUrl} alt="" width={52} height={52} priority /><p>{en ? "Wakppop" : "왁뿌팝"}<span>BY LETPANG STUDIO</span></p></div>
         <h1 id="wakppop-title">{en ? <>Wax ball ASMR.<br /><span>Squish, stretch &amp; play.</span></> : <>왁뿌볼 게임, 왁뿌팝.<br /><span>깨고, 누르고,<br />소리로 즐겨요.</span></>}</h1>
         <p className={styles.lead}>{en ? "Crack wax balls, squeeze squishies, stretch slime, and tap keycaps. A little touch, a sound you love." : "바삭한 왁뿌볼, 말랑한 장난감, 쭉 늘어나는 슬라임. 마음에 드는 모양과 소리부터 골라보세요."}</p>

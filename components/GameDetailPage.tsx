@@ -33,7 +33,7 @@ export default function GameDetailPage({ page }: { page: GamePage }) {
         <figcaption>앱 화면 예시 · {page.genre}</figcaption>
       </figure>
     </section>
-    {page.release && <aside className={styles.release} aria-label="최신 Android 업데이트"><div><strong>{page.release.platform} {page.release.version} 업데이트</strong><time dateTime={page.release.date}>{page.release.date.replaceAll("-", ". ")}</time></div><ul>{page.release.notes.map(note => <li key={note}>{note}</li>)}</ul><a href={page.playStoreUrl} target="_blank" rel="noopener noreferrer">Google Play에서 확인 <ArrowIcon diagonal /></a></aside>}
+    {page.release && <aside className={styles.release} aria-label="최신 앱 업데이트"><div><strong>{page.release.platform} {page.release.version} 업데이트</strong><time dateTime={page.release.date}>{page.release.date.replaceAll("-", ". ")}</time></div><ul>{page.release.notes.map(note => <li key={note}>{note}</li>)}</ul><a href={page.playStoreUrl} target="_blank" rel="noopener noreferrer">Google Play에서 확인 <ArrowIcon diagonal /></a></aside>}
     <section className={shared.intro} aria-labelledby={`${id}-intro`}>
       <div><p className="eyebrow">HELLO, {page.englishName.toUpperCase()}</p><h2 id={`${id}-intro`}>{page.name},<br />이런 앱이에요.</h2></div>
       <div><p>{page.faq[0].a}</p><dl className={shared.facts}>{page.facts.map(([dt, dd]) => <div key={dt}><dt>{dt}</dt><dd>{dd}</dd></div>)}</dl></div>
