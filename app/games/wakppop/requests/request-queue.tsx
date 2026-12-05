@@ -20,16 +20,27 @@ type Request = {
   vote_ends_at?: string;
   hearts?: number;
 };
-type Queue = { total: number; requests: Request[]; candidates?: Request[]; in_production?: Request[] };
-type Decision = "open" | "hidden" | "making" | "released";
+type Queue = {
+  total: number;
+  requests: Request[];
+  candidates?: Request[];
+  in_production?: Request[];
+  hidden_requests?: Request[];
+};
+type Decision = "open" | "hidden" | "making" | "released" | "restore";
 const decisionLabels: Record<Decision, string> = {
-  open: "공개 승인", hidden: "숨기기", making: "제작 중으로 옮기기", released: "출시 완료로 옮기기",
+  open: "공개 승인",
+  hidden: "숨기기",
+  making: "제작 중으로 옮기기",
+  released: "출시 완료로 옮기기",
+  restore: "다시 승인",
 };
 const decisionNotices: Record<Decision, string> = {
   open: "공개했어요. 앱의 인기 요청에서 하트를 누를 수 있어요.",
   hidden: "요청을 숨겼어요.",
   making: "선정한 요청을 앱의 제작 중 목록에 올렸어요.",
   released: "요청을 앱의 출시 완료 목록에 올렸어요.",
+  restore: "다시 공개했어요. 앱의 인기 요청에서 하트를 누를 수 있어요.",
 };
 
 function connect() {
@@ -121,7 +132,7 @@ export default function RequestQueue() {
     try {
       const { data, error } = await client.current!.rpc("toy_request_moderate", {
         p_id: id,
-        p_status: status,
+        p_status: status === "restore" ? "open" : status,
       });
       if (error) {
         setNotice(error.code === "42501" ? "이 계정에는 승인 권한이 없어요." : "저장하지 못했어요. 다시 시도해 주세요.");
@@ -136,6 +147,7 @@ export default function RequestQueue() {
           requests: previous.data.requests.filter(request => request.id !== id),
           candidates: previous.data.candidates?.filter(request => request.id !== id),
           in_production: previous.data.in_production?.filter(request => request.id !== id),
+          hidden_requests: previous.data.hidden_requests?.filter(request => request.id !== id),
         },
       } : previous);
       setNotice(!data ? "이미 처리됐거나 아직 상태를 바꿀 수 없는 요청이에요." : decisionNotices[status]);
@@ -151,6 +163,7 @@ export default function RequestQueue() {
     { title: "확인 대기", requests: list.requests, decisions: ["hidden", "open"], empty: "확인할 요청이 없어요." },
     { title: "마감된 요청", requests: list.candidates ?? [], decisions: ["making"], empty: "마감 후 제작을 검토할 요청이 여기에 표시돼요." },
     { title: "제작 중", requests: list.in_production ?? [], decisions: ["released"], empty: "제작 중인 요청이 없어요." },
+    { title: "숨긴 요청", requests: list.hidden_requests ?? [], decisions: ["restore"], empty: "숨긴 요청이 없어요." },
   ] : [];
 
   return (
