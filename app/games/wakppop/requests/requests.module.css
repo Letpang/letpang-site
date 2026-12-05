@@ -57,3 +57,29 @@
 .primary:focus-visible, .secondary:focus-visible { outline: 3px solid #277a82; outline-offset: 2px; }
 .primary:disabled, .secondary:disabled { cursor: default; opacity: .6; }
 .empty { margin-top: .75rem; }
+
+.hiddenRequests { margin-top: 1rem; }
+.hiddenRequests summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .8rem 1rem;
+  border: 1px solid #e3d7e9;
+  border-radius: .8rem;
+  background: #fffafd;
+  font-weight: 750;
+  cursor: pointer;
+  list-style: none;
+}
+.hiddenRequests summary::-webkit-details-marker { display: none; }
+.hiddenRequests summary:focus-visible { outline: 3px solid #277a82; outline-offset: 2px; }
+.chevron {
+  width: .55rem;
+  height: .55rem;
+  margin: 0 .15rem .2rem 0;
+  border: solid #72518a;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.hiddenRequests[open] .chevron { transform: rotate(225deg); }

@@ -159,11 +159,11 @@ export default function RequestQueue() {
   }
 
   const list = queue?.owner === owner ? queue?.data : undefined;
-  const sections: { title: string; requests: Request[]; decisions: Decision[]; empty: string }[] = list ? [
+  const sections: { title: string; requests: Request[]; decisions: Decision[]; empty: string; collapsible?: boolean }[] = list ? [
     { title: "확인 대기", requests: list.requests, decisions: ["hidden", "open"], empty: "확인할 요청이 없어요." },
     { title: "마감된 요청", requests: list.candidates ?? [], decisions: ["making"], empty: "마감 후 제작을 검토할 요청이 여기에 표시돼요." },
     { title: "제작 중", requests: list.in_production ?? [], decisions: ["released"], empty: "제작 중인 요청이 없어요." },
-    { title: "숨긴 요청", requests: list.hidden_requests ?? [], decisions: ["restore"], empty: "숨긴 요청이 없어요." },
+    { title: "숨긴 요청", requests: list.hidden_requests ?? [], decisions: ["restore"], empty: "숨긴 요청이 없어요.", collapsible: true },
   ] : [];
 
   return (
@@ -195,10 +195,8 @@ export default function RequestQueue() {
             <button className={styles.secondary} type="button" disabled={loading || !!selected} onClick={() => owner && void load(owner)}>새로고침</button>
           </div>
           {!list ? <p className={styles.empty}>{loading ? "요청을 불러오는 중이에요." : "대기 목록을 새로고침해 주세요."}</p>
-            : sections.map(section => (
-            <section key={section.title} aria-label={section.title}>
-              <h3>{section.title}{section.title === "확인 대기" && <span className={styles.count}>{list.total}건</span>}</h3>
-              {section.requests.length === 0 ? <p className={styles.empty}>{section.empty}</p> :
+            : sections.map(section => {
+            const content = section.requests.length === 0 ? <p className={styles.empty}>{section.empty}</p> :
               <ul className={styles.list}>{section.requests.map(request => (
               <li className={styles.card} key={request.id}>
                 <div className={styles.meta}>
@@ -215,9 +213,22 @@ export default function RequestQueue() {
                   ))}
                 </div>
               </li>
-            ))}</ul>}
-            </section>
-          ))}
+            ))}</ul>;
+            return section.collapsible ? (
+              <details key={section.title} className={styles.hiddenRequests}>
+                <summary>
+                  <span>{section.title}<span className={styles.count}>{section.requests.length}건</span></span>
+                  <span className={styles.chevron} aria-hidden="true" />
+                </summary>
+                {content}
+              </details>
+            ) : (
+              <section key={section.title} aria-label={section.title}>
+                <h3>{section.title}{section.title === "확인 대기" && <span className={styles.count}>{list.total}건</span>}</h3>
+                {content}
+              </section>
+            );
+          })}
         </section>
       )}
     </main>
