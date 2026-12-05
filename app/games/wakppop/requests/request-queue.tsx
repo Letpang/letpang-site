@@ -17,9 +17,20 @@ type Request = {
   title: string;
   description: string;
   created_at: string;
+  vote_ends_at?: string;
+  hearts?: number;
 };
-type Queue = { total: number; requests: Request[] };
-type Decision = "open" | "hidden";
+type Queue = { total: number; requests: Request[]; candidates?: Request[]; in_production?: Request[] };
+type Decision = "open" | "hidden" | "making" | "released";
+const decisionLabels: Record<Decision, string> = {
+  open: "공개 승인", hidden: "숨기기", making: "제작 중으로 옮기기", released: "출시 완료로 옮기기",
+};
+const decisionNotices: Record<Decision, string> = {
+  open: "공개했어요. 앱의 인기 요청에서 하트를 누를 수 있어요.",
+  hidden: "요청을 숨겼어요.",
+  making: "선정한 요청을 앱의 제작 중 목록에 올렸어요.",
+  released: "요청을 앱의 출시 완료 목록에 올렸어요.",
+};
 
 function connect() {
   return createClient(
@@ -120,13 +131,14 @@ export default function RequestQueue() {
       setQueue(previous => previous?.owner === owner ? {
         owner,
         data: {
-          total: Math.max(0, previous.data.total - 1),
+          ...previous.data,
+          total: Math.max(0, previous.data.total - (previous.data.requests.some(request => request.id === id) ? 1 : 0)),
           requests: previous.data.requests.filter(request => request.id !== id),
+          candidates: previous.data.candidates?.filter(request => request.id !== id),
+          in_production: previous.data.in_production?.filter(request => request.id !== id),
         },
       } : previous);
-      setNotice(!data ? "이미 처리된 요청이에요." : status === "open"
-        ? "공개했어요. 앱의 인기 요청에서 하트를 누를 수 있어요."
-        : "요청을 숨겼어요.");
+      setNotice(!data ? "이미 처리됐거나 아직 상태를 바꿀 수 없는 요청이에요." : decisionNotices[status]);
       await load(owner);
     } finally {
       busyAction.current = false;
@@ -135,6 +147,11 @@ export default function RequestQueue() {
   }
 
   const list = queue?.owner === owner ? queue?.data : undefined;
+  const sections: { title: string; requests: Request[]; decisions: Decision[]; empty: string }[] = list ? [
+    { title: "확인 대기", requests: list.requests, decisions: ["hidden", "open"], empty: "확인할 요청이 없어요." },
+    { title: "마감된 요청", requests: list.candidates ?? [], decisions: ["making"], empty: "마감 후 제작을 검토할 요청이 여기에 표시돼요." },
+    { title: "제작 중", requests: list.in_production ?? [], decisions: ["released"], empty: "제작 중인 요청이 없어요." },
+  ] : [];
 
   return (
     <main className={styles.shell}>
@@ -161,24 +178,33 @@ export default function RequestQueue() {
       ) : (
         <section aria-labelledby="queue-heading" aria-busy={loading}>
           <div className={styles.queueBar}>
-            <h2 id="queue-heading">확인 대기{list ? <span className={styles.count}>{list.total}건</span> : null}</h2>
+            <h2 id="queue-heading">요청 목록</h2>
             <button className={styles.secondary} type="button" disabled={loading || !!selected} onClick={() => owner && void load(owner)}>새로고침</button>
           </div>
           {!list ? <p className={styles.empty}>{loading ? "요청을 불러오는 중이에요." : "대기 목록을 새로고침해 주세요."}</p>
-            : list.requests.length === 0 ? <p className={styles.empty}>확인할 요청이 없어요.</p>
-            : <ul className={styles.list}>{list.requests.map(request => (
+            : sections.map(section => (
+            <section key={section.title} aria-label={section.title}>
+              <h3>{section.title}{section.title === "확인 대기" && <span className={styles.count}>{list.total}건</span>}</h3>
+              {section.requests.length === 0 ? <p className={styles.empty}>{section.empty}</p> :
+              <ul className={styles.list}>{section.requests.map(request => (
               <li className={styles.card} key={request.id}>
-                <div className={styles.meta}><span>{categories[request.category]}</span><time dateTime={request.created_at}>{timestamp.format(new Date(request.created_at))}</time></div>
-                <h3>{request.title}</h3>
+                <div className={styles.meta}>
+                  <span>{categories[request.category]}{request.hearts !== undefined && ` · 하트 ${request.hearts}개`}</span>
+                  <time dateTime={request.vote_ends_at ?? request.created_at}>{timestamp.format(new Date(request.vote_ends_at ?? request.created_at))}{request.vote_ends_at && " 마감"}</time>
+                </div>
+                <h4>{request.title}</h4>
                 {request.description && <p className={styles.description}>{request.description}</p>}
                 <div className={styles.actions}>
-                  <button className={styles.secondary} type="button" disabled={!!selected} onClick={() => void moderate(request.id, "hidden")}>숨기기</button>
-                  <button className={styles.primary} type="button" disabled={!!selected} onClick={() => void moderate(request.id, "open")}>
-                    {selected === request.id ? "처리 중…" : "공개 승인"}
-                  </button>
+                  {section.decisions.map(decision => (
+                    <button key={decision} className={decision === "hidden" ? styles.secondary : styles.primary} type="button" disabled={!!selected} onClick={() => void moderate(request.id, decision)}>
+                      {selected === request.id ? "처리 중…" : decisionLabels[decision]}
+                    </button>
+                  ))}
                 </div>
               </li>
             ))}</ul>}
+            </section>
+          ))}
         </section>
       )}
     </main>
