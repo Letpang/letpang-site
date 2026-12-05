@@ -4,6 +4,9 @@ import { createClient, type Session } from "@supabase/supabase-js";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./requests.module.css";
 
+const boards = { ko: "한국어", ja: "일본어" } as const;
+type Board = keyof typeof boards;
+
 const categories = { wax: "왁뿌볼", squishy: "말랑이", slime: "슬라임", keycap: "키캡" };
 const timestamp = new Intl.DateTimeFormat("ko-KR", {
   dateStyle: "medium",
@@ -13,6 +16,7 @@ const timestamp = new Intl.DateTimeFormat("ko-KR", {
 
 type Request = {
   id: string;
+  board?: Board;
   category: keyof typeof categories;
   title: string;
   description: string;
@@ -56,7 +60,8 @@ export default function RequestQueue() {
   const refreshController = useRef<AbortController | null>(null);
   const busyAction = useRef(false);
   const [session, setSession] = useState<Session | null | undefined>(undefined);
-  const [queue, setQueue] = useState<{ owner: string; data: Queue }>();
+  const [board, setBoard] = useState<Board>("ko");
+  const [queue, setQueue] = useState<{ owner: string; board: Board; data: Queue }>();
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
   const [selected, setSelected] = useState<string>();
@@ -80,14 +85,31 @@ export default function RequestQueue() {
     };
   }, []);
 
-  const load = useCallback(async (owner: string) => {
+  const load = useCallback(async (owner: string, board: Board) => {
     refreshController.current?.abort();
     const controller = new AbortController();
     refreshController.current = controller;
     setLoading(true);
     setDenied(false);
-    const { data, error } = await client.current!.rpc("toy_request_moderation_queue")
+    const instance = client.current!;
+    let { data, error } = await instance.rpc("toy_request_moderation_queue_for_board", { p_board: board })
       .abortSignal(controller.signal);
+    if (controller.signal.aborted) return;
+    if (error?.code === "PGRST202") {
+      ({ data, error } = await instance.rpc("toy_request_moderation_queue").abortSignal(controller.signal));
+      if (!error && data) {
+        const shared = data as Queue;
+        const inBoard = (requests: Request[] = []) => requests.filter(request => (request.board ?? "ko") === board);
+        const requests = inBoard(shared.requests);
+        data = {
+          total: requests.length,
+          requests,
+          candidates: inBoard(shared.candidates),
+          in_production: inBoard(shared.in_production),
+          hidden_requests: inBoard(shared.hidden_requests),
+        };
+      }
+    }
     if (controller.signal.aborted) return;
     setLoading(false);
     if (error) {
@@ -99,13 +121,13 @@ export default function RequestQueue() {
       }
       return;
     }
-    setQueue({ owner, data: data as Queue });
+    setQueue({ owner, board, data: data as Queue });
   }, []);
 
   const owner = session?.user.id;
   useEffect(() => {
-    if (owner) void load(owner);
-  }, [owner, load]);
+    if (owner) void load(owner, board);
+  }, [owner, board, load]);
 
   async function login() {
     setNotice("");
@@ -136,11 +158,12 @@ export default function RequestQueue() {
       });
       if (error) {
         setNotice(error.code === "42501" ? "이 계정에는 승인 권한이 없어요." : "저장하지 못했어요. 다시 시도해 주세요.");
-        if (error.code === "42501") await load(owner);
+        if (error.code === "42501") await load(owner, board);
         return;
       }
-      setQueue(previous => previous?.owner === owner ? {
+      setQueue(previous => previous?.owner === owner && previous.board === board ? {
         owner,
+        board,
         data: {
           ...previous.data,
           total: Math.max(0, previous.data.total - (previous.data.requests.some(request => request.id === id) ? 1 : 0)),
@@ -151,14 +174,14 @@ export default function RequestQueue() {
         },
       } : previous);
       setNotice(!data ? "이미 처리됐거나 아직 상태를 바꿀 수 없는 요청이에요." : decisionNotices[status]);
-      await load(owner);
+      await load(owner, board);
     } finally {
       busyAction.current = false;
       setSelected(undefined);
     }
   }
 
-  const list = queue?.owner === owner ? queue?.data : undefined;
+  const list = queue?.owner === owner && queue?.board === board ? queue.data : undefined;
   const sections: { title: string; requests: Request[]; decisions: Decision[]; empty: string; collapsible?: boolean }[] = list ? [
     { title: "확인 대기", requests: list.requests, decisions: ["hidden", "open"], empty: "확인할 요청이 없어요." },
     { title: "마감된 요청", requests: list.candidates ?? [], decisions: ["making"], empty: "마감 후 제작을 검토할 요청이 여기에 표시돼요." },
@@ -189,11 +212,23 @@ export default function RequestQueue() {
           <button className={styles.secondary} type="button" onClick={() => void logout()}>다른 계정으로 로그인</button>
         </section>
       ) : (
-        <section aria-labelledby="queue-heading" aria-busy={loading}>
-          <div className={styles.queueBar}>
-            <h2 id="queue-heading">요청 목록</h2>
-            <button className={styles.secondary} type="button" disabled={loading || !!selected} onClick={() => owner && void load(owner)}>새로고침</button>
+        <section aria-labelledby="queue-heading">
+          <div className={styles.boardTabs} role="group" aria-label="요청 언어">
+            {(Object.keys(boards) as Board[]).map(language => (
+              <button key={language} type="button" aria-pressed={board === language} disabled={!!selected} onClick={() => {
+                if (language === board) return;
+                refreshController.current?.abort();
+                setNotice("");
+                setLoading(true);
+                setBoard(language);
+              }}>{boards[language]}</button>
+            ))}
           </div>
+          <div className={styles.queueBar}>
+            <h2 id="queue-heading">{boards[board]} 요청 목록</h2>
+            <button className={styles.secondary} type="button" disabled={loading || !!selected} onClick={() => owner && void load(owner, board)}>새로고침</button>
+          </div>
+          <div key={board} aria-busy={loading}>
           {!list ? <p className={styles.empty}>{loading ? "요청을 불러오는 중이에요." : "대기 목록을 새로고침해 주세요."}</p>
             : sections.map(section => {
             const content = section.requests.length === 0 ? <p className={styles.empty}>{section.empty}</p> :
@@ -203,8 +238,8 @@ export default function RequestQueue() {
                   <span>{categories[request.category]}{request.hearts !== undefined && ` · 하트 ${request.hearts}개`}</span>
                   <time dateTime={request.vote_ends_at ?? request.created_at}>{timestamp.format(new Date(request.vote_ends_at ?? request.created_at))}{request.vote_ends_at && " 마감"}</time>
                 </div>
-                <h4>{request.title}</h4>
-                {request.description && <p className={styles.description}>{request.description}</p>}
+                <h4 lang={board}>{request.title}</h4>
+                {request.description && <p className={styles.description} lang={board}>{request.description}</p>}
                 <div className={styles.actions}>
                   {section.decisions.map(decision => (
                     <button key={decision} className={decision === "hidden" ? styles.secondary : styles.primary} type="button" disabled={!!selected} onClick={() => void moderate(request.id, decision)}>
@@ -229,6 +264,7 @@ export default function RequestQueue() {
               </section>
             );
           })}
+          </div>
         </section>
       )}
     </main>
